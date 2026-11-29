@@ -255,6 +255,16 @@
       "from": ".claude/rules/adversarial-gates.md",
       "to": ".claude/rules/autonomy-tiers.md",
       "optional": false
+    },
+    {
+      "from": ".claude/rules/autonomy-tiers.md",
+      "to": ".claude/rules/escalation-criteria.md",
+      "optional": false
+    },
+    {
+      "from": ".claude/rules/escalation-criteria.md",
+      "to": ".claude/rules/autonomy-tiers.md",
+      "optional": false
     }
   ]
 }
