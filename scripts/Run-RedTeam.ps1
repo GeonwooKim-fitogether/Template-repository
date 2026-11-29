@@ -7,6 +7,7 @@
 #   Gate 1 (plan PR, 6 -> 7):      Run-RedTeam.ps1 -Gate Plan -Pr 2 [-Round 1|2] [-PostComment]
 #   Gate 1 arbiter (3rd session):  Run-RedTeam.ps1 -Gate Arbiter -AttackFile <report.md> -RebuttalFile <rebuttal.md> [-Round 1|2]
 #   Gate 2 (dev result -> 10):     Run-RedTeam.ps1 -Gate Dev -Pr 19 [-Mode ReadOnly|Full] [-Round 1|2] [-StopFile <path>] [-PostComment]
+#                                  -Required: run gate 2 even on tier:low (HW work or service grade A and above)
 #   Self test (no gh/git/claude):  Run-RedTeam.ps1 -Gate Dev -ParseOnly <session-output.json>
 # What it does (never edits the PR, never merges, never changes labels, never reviews):
 #   1. collects only blind inputs (artifact + standard + invariants; no PR body, no author session log)
@@ -35,6 +36,7 @@ param(
     [string]$ParseOnly = '',
     [string]$ClaudeExe = '',
     [string]$GhExe = '',
+    [switch]$Required,
     [switch]$PostComment,
     [switch]$AllowClosed,
     [switch]$KeepWorktree,
@@ -243,7 +245,7 @@ try {
     $labels = @($pv.labels | ForEach-Object { $_.name })
     if ($pv.state -ne 'OPEN' -and -not $AllowClosed) { Finish 3 'error' ('PR is ' + $pv.state + '; use -AllowClosed for a read-only test') 0 }
     if ($PostComment -and $pv.state -ne 'OPEN') { Finish 3 'error' '-PostComment only works on an open PR' 0 }
-    if ($Gate -eq 'Dev' -and ($labels -contains 'tier:low')) { Finish 0 'skipped' 'tier:low: gate 2 not required (existing verification only)' 0 }
+    if ($Gate -eq 'Dev' -and ($labels -contains 'tier:low') -and -not $Required) { Finish 0 'skipped' 'tier:low: gate 2 not required (existing verification only)' 0 }
 
     $files = (Gh @('pr', 'diff', "$Pr", '--repo', $Repo, '--name-only')).Out.Trim()
 
