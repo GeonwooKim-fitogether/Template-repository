@@ -20,6 +20,8 @@
 - 시크릿: `.env*`, `secret`, `token`, `key`, `password`, `credential` 낱말
 - 돈: `payment`, `billing`, `price`, `결제`, `청구`, `정산` 낱말
 - 안전장치 자체: `.claude/settings.json` 의 permissions, `.claude/hooks/`, 이 규칙 파일. **에이전트가 자기 권한이나 가드를 스스로 넓히지 못하게** 한다. (이 규칙을 처음 넣은 PR 은 건우님이 직접 결정한 하 등급 예외다.)
+- 검토 단계와 기준서 자체 — 경로와 관계없이 상이다: 검토 에이전트 정의(`agents/red-team.md`·`agents/plan-arbiter.md`), 검토 명령(`commands/red-team.md`·`commands/merge-gate.md`·`commands/pr-gate.md`), 검토 실행 도구(`scripts/Run-RedTeam.ps1`·`scripts/redteam/`), 검증·사양·기획·개선 에이전트 정의(`agents/sw-verifier.md`·`agents/hw-verifier.md`·`agents/requirements.md`·`agents/planner.md`·`agents/improver.md`), 기획 명령(`commands/plan.md`), `planning/templates/premortem.md`, 기준서 `standards/`. 그리고 **어떤 에이전트든 frontmatter 의 `tools:`·`model:` 줄**이 바뀌면 상이다. 검토하는 쪽이 스스로 약해지지 않게 한다(운영 기준서 v1, 2026-11-30).
+- 저장소 밖 실행기와 예약 작업: 자율 작업을 돌리는 저장소 밖 스크립트와 작업 스케줄러 항목을 **새로 만들거나, 줄을 바꾸거나, 다시 켜는 일은 건우님 승인**이다. 끄는 일(예약 해제·프로세스 정지)은 승인 없이 하고 보고한다. 승인 전에는 바꿀 줄과 이유를 초안으로만 만든다.
 
 **판정 방법.** `gh pr diff <번호> --name-only` 로 바뀐 경로를 뽑고, diff 본문에서 위 낱말을 찾는다. 여러 파일이 섞이면 **가장 높은 등급**을 따른다. **애매하면 한 등급 올린다**(하 → 중, 중 → 상). 작업 중 범위가 커져 등급이 올라가면 라벨을 바꾸고 그 등급의 절차로 간다.
 
