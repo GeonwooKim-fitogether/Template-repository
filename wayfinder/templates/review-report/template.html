@@ -1,0 +1,541 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>검토 보고서 양식</title><style>:root{--t:#161616;--st:#525252;--sub:#6f6f6f;--b:#002d9c;--bd:#e0e0e0;--bg:#f4f4f4;--bg2:#e8e8e8}
+*{box-sizing:border-box}
+@page{size:A4 landscape;margin:10mm 12mm 11mm 12mm;@bottom-center{content:"- " counter(page) " -";font-family:Pretendard;font-size:8.5pt;color:#6f6f6f}@bottom-right{content:"검토 보고서 · 양식";font-family:Pretendard;font-size:7.5pt;color:#8d8d8d}}
+body{font-family:Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;font-size:9.3pt;line-height:1.45;color:var(--t);margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+b{font-weight:700}
+.crumb{color:var(--sub);font-size:8pt;margin-bottom:2px}
+.titlebox{display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--b);padding:2px 0 5px;margin-bottom:5px}
+.title{font-weight:800;font-size:18pt;letter-spacing:-.5px}
+.av{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 3px;border-radius:9px;color:#fff;font-size:7pt;font-weight:700;vertical-align:middle;margin-right:2px}
+.loz{display:inline-block;padding:0 4px;border-radius:3px;font-size:7.6pt;font-weight:600;line-height:14px;vertical-align:middle;white-space:nowrap;background:#f4f4f4;color:#525252}
+.loz.bold{font-weight:700}
+.loz.success{background:#defbe6;color:#0e6027}.loz.success.bold{background:#defbe6;color:#0e6027}
+.loz.inprogress{background:#f4f4f4;color:#002d9c}.loz.inprogress.bold{background:#a6c8ff;color:#001d6c}
+.loz.moved{background:#fcf4d6;color:#8e6a00}.loz.moved.bold{background:#fcf4d6;color:#8e6a00}
+.loz.removed{background:#fff1f1;color:#a2191f}.loz.removed.bold{background:#fff1f1;color:#a2191f}
+.loz.new{background:#f4f4f4;color:#525252}.loz.new.bold{background:#c6c6c6;color:#393939}
+.loz.default.bold{background:#e0e0e0;color:#161616}
+.chip{display:inline-block;border:1px solid var(--bd);background:var(--bg);border-radius:3px;padding:0 4px;font-size:7.4pt;line-height:13px;color:var(--st);margin:1px 2px 0 0}
+.chip.a{background:#f4f4f4;border-color:#e0e0e0;color:#002d9c}
+.srcs{margin-top:1px}
+table{border-collapse:collapse;width:100%;font-size:8.4pt;line-height:1.35;margin:2px 0 4px;table-layout:fixed}
+th{background:var(--bg2);border:1px solid var(--bd);padding:3px 5px;font-weight:700;text-align:center;color:var(--st)}
+td{border:1px solid var(--bd);padding:2.5px 5px;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+tr{break-inside:avoid}
+table.small{font-size:7.8pt}table.mid{font-size:8.1pt}
+td:first-child{text-align:center}
+table.props{font-size:8pt;margin:0 0 6px}
+table.props th{background:var(--bg);width:7%;font-weight:600}
+table.props td{text-align:left!important;vertical-align:middle}
+table.dec td{vertical-align:middle}
+table.dec.mini{font-size:8pt;margin:3px 0 0;background:#fff}
+table.dec.mini td{padding:2px 5px}
+.url{font-size:7pt;color:var(--b);word-break:break-all}
+.summary{background:#f4f4f4;border-left:4px solid var(--b);border-radius:3px;padding:5px 10px 6px;margin:4px 0 7px}
+.sumhd{font-weight:800;font-size:10.5pt;margin-bottom:2px;letter-spacing:4px;color:#002d9c}
+h2{font-weight:800;font-size:12pt;margin:8px 0 4px;display:flex;align-items:center;border-bottom:1.5px solid var(--b);padding-bottom:2px;color:var(--t)}
+h2.brk{break-before:page;margin-top:0}
+h2 .no{background:var(--b);color:#fff;min-width:24px;text-align:center;margin-right:8px;padding:1px 6px;border-radius:3px;font-size:10.5pt}
+h3{font-weight:700;font-size:9.8pt;margin:6px 0 3px;display:flex;align-items:center;gap:6px}
+.l1{padding-left:15px;text-indent:-15px;margin:2px 0}
+.l2{padding-left:32px;text-indent:-14px;margin:1px 0}.l3{padding-left:46px;text-indent:-10px;margin:1px 0}
+.mk{display:inline-block;width:15px;text-indent:0;font-weight:700}
+.l1>.mk{color:var(--b)}.l2>.mk{color:var(--st)}.l3>.mk{color:var(--sub)}
+.inl{padding-left:32px}
+.note{font-size:8.1pt;color:var(--st);margin:2px 0 4px}
+.note.n2{background:var(--bg);border-left:3px solid #8d8d8d;padding:3px 8px;border-radius:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.att{margin-top:8px;font-size:9pt;border-top:1px solid var(--bd);padding-top:4px}
+.vt{display:inline-block;font-size:7.3pt;font-weight:600;color:#525252;background:#f4f4f4;border-radius:3px;padding:0 5px;line-height:14px;vertical-align:middle}
+.vtr{margin:2px 0 1px}
+.g1{display:grid;grid-template-columns:1fr 330px;gap:14px;align-items:start}
+.vbox{border:1px solid var(--bd);border-radius:6px;padding:4px 8px;background:#fff}
+.venn{width:100%;height:auto;display:block}
+.venn text{font-family:Pretendard;font-size:9.5px;fill:#161616}
+.venn .vh{font-weight:700;font-size:10.5px}
+.venn .vb{font-weight:800;fill:#002d9c}
+.cap{font-size:7.4pt;color:var(--sub);text-align:center}
+.hbar{display:flex;flex-direction:column;gap:3px;margin:3px 0}
+.hb{display:grid;grid-template-columns:105px 1fr 40px;align-items:center;gap:6px;font-size:8pt}
+.hbl{text-align:right;color:var(--st)}
+.hbt{background:var(--bg2);height:11px;border-radius:2px;position:relative}
+.hbf{position:absolute;left:0;top:0;bottom:0;border-radius:2px}
+.hbv{font-weight:700}
+.g2c{display:grid;grid-template-columns:1fr 1fr;gap:18px;border:1px solid var(--bd);border-radius:6px;padding:5px 10px;margin-bottom:5px}
+.flow{display:inline-flex;flex-wrap:wrap;gap:3px;text-indent:0;vertical-align:middle}
+.fs{background:#f4f4f4;color:#002d9c;border-radius:3px;padding:0 5px;font-size:7.8pt;line-height:15px;position:relative;margin-right:8px}
+.fs:not(:last-child)::after{content:'›';position:absolute;right:-8px;color:var(--sub)}
+.mons{border:1px solid var(--bd);border-radius:6px;padding:4px 10px;margin:4px 0}
+.mrow{display:flex;gap:30px;justify-content:center}
+.mset{display:flex;gap:8px;align-items:center}
+.mset>b{font-size:8.5pt;color:var(--b)}
+.mon{display:flex;flex-direction:column;align-items:center;width:92px}
+.scr{width:100%;height:42px;border:3px solid #525252;border-radius:3px;background:#fff;display:flex;gap:2px;padding:2px}
+.win{flex:1;background:#f4f4f4;border:1px solid #c6c6c6;border-radius:2px;font-size:7pt;color:#002d9c;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+.stand{width:14px;height:5px;background:#525252}
+.ml{font-size:7pt;color:var(--st)}
+.ico{width:30px;height:19px;display:block;margin:0 auto}
+table.viz td{vertical-align:middle}
+table.sched td{vertical-align:middle}
+.gt{position:relative;height:10px;background:repeating-linear-gradient(90deg,var(--bg2) 0,var(--bg2) calc(25% - 1px),#e0e0e0 calc(25% - 1px),#e0e0e0 25%);border-radius:2px}
+.gf{position:absolute;top:0;bottom:0;border-radius:2px}
+/* screen */
+body.screen{font-size:14px;background:#fff}
+body.screen table{font-size:13px} body.screen table.small,body.screen table.mid{font-size:12.5px}
+body.screen .loz{font-size:11px;line-height:16px} body.screen .chip{font-size:11px;line-height:16px}
+body.screen .vt{font-size:11px;line-height:16px}
+.topbar{height:48px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:8px;padding:0 16px;font-weight:600;color:var(--st);position:sticky;top:0;background:#fff;z-index:5}
+.tb-r{margin-left:auto;display:flex;gap:6px}
+.tb-r button{font:inherit;font-size:12px;border:1px solid var(--bd);background:var(--bg);border-radius:3px;padding:4px 10px;cursor:pointer;color:var(--t)}
+.logo{color:#fff;background:var(--b);border-radius:4px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center}
+.wrap{display:flex}
+.tree{width:250px;flex:none;border-right:1px solid var(--bd);padding:16px 8px;height:calc(100vh - 48px);background:var(--bg);position:sticky;top:48px;overflow:auto;font-size:13px}
+.sp{font-weight:700;padding:4px 8px;margin-bottom:4px;letter-spacing:3px}
+.tree a.ti{display:flex;gap:6px;align-items:center;padding:4px 8px;border-radius:3px;color:var(--st);text-decoration:none}
+.tree a.ti:hover{background:#f4f4f4;color:var(--b)}
+.tno{display:inline-block;min-width:20px;text-align:center;background:#e0e0e0;border-radius:3px;font-size:11px;font-weight:700;color:var(--t)}
+main{flex:1;max-width:1280px;padding:20px 40px 60px}
+body.screen h2.brk{break-before:auto}
+details{margin:6px 0}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary h2{margin:10px 0 4px}
+summary h2::after{content:'접기 ▴';margin-left:auto;font-size:11px;font-weight:500;color:var(--sub)}
+details:not([open]) summary h2::after{content:'펼치기 ▾'}
+summary:hover h2{background:var(--bg)}
+.dbody{padding:0 0 6px}
+.loz,.chip,.vt,.av,.flow,.fs{text-indent:0}
+.srcs{display:inline}
+.g1{grid-template-columns:1fr 285px}
+.vbox{padding:2px 6px}
+table.sched td:nth-child(3){white-space:nowrap}
+.g1{grid-template-columns:1fr 255px}
+body.screen .g1{grid-template-columns:1fr 400px}
+body.screen .title{font-size:26px}
+body.screen .hb{grid-template-columns:150px 1fr 50px;font-size:12.5px}
+body.screen .hbt{height:14px}
+body.screen .mon{width:130px} body.screen .scr{height:60px} body.screen .win{font-size:11px}
+.venn .vc{font-size:8.6px}
+
+/* ===== v8: v5 spacing restored ===== */
+@page{size:A4 landscape;margin:11mm 13mm 12mm 13mm}
+body{font-size:9.5pt;line-height:1.42}
+.titlebox{padding:6px 0 5px;margin-bottom:7px}
+.title{font-size:19pt}
+table.props{margin:0 0 8px}
+.summary{padding:5px 10px 6px;margin:4px 0 8px}
+h2{margin:8px 0 4px;padding-bottom:2px}
+h3{margin:6px 0 3px}
+.l1{margin:2px 0}.l2{margin:1px 0}.l3{margin:1px 0}
+table{font-size:8.6pt;line-height:1.35;margin:2px 0 4px}
+th{padding:3px 4px}
+td{padding:2.5px 5px}
+table.small{font-size:7.9pt}table.mid{font-size:8.3pt}
+.note{font-size:8.3pt;margin:2px 0 4px}
+.grid2{gap:14px}
+.att{margin-top:8px;padding-top:4px;font-size:9.5pt}
+/* ===== v8: alignment ===== */
+td{vertical-align:middle}
+td:first-child{text-align:left}
+table.c1 td:first-child{text-align:center}
+.av{width:20px;height:20px;min-width:20px;max-width:20px;flex:0 0 20px;padding:0;border-radius:50%;font-size:6.8pt;line-height:20px;letter-spacing:-.3px;margin:0}
+table.props td .av{margin-right:5px}
+.who{display:flex;align-items:center;gap:7px;text-align:left}
+.wn{min-width:0}
+.wt{font-weight:600;white-space:nowrap;line-height:1.25}
+.ws{font-size:7.6pt;color:var(--sub);line-height:1.2;white-space:nowrap}
+table.rcp td{height:34px}
+.loz{height:15px;line-height:15px;font-size:7.6pt;padding:0 5px}
+.chip{height:15px;line-height:13px;font-size:7.4pt}
+.vt{height:15px;line-height:15px}
+.l2 .loz{vertical-align:1px}
+.h2r{margin-left:auto;font-weight:400}
+body.print .crumb{display:none}
+table.tpl td:nth-last-child(-n+2){text-align:center}
+.srcs{display:flex;flex-wrap:wrap;gap:2px 3px}
+.srcs .chip{margin:0}
+table.sched td:first-child,table.dec td:first-child{text-align:center}
+table.dec td:last-child{text-align:center}
+.stack>div{margin-bottom:6px}
+table.opt td:last-child{text-align:center}
+table.sched td{height:22px}
+table.dec td{height:22px}
+/* ===== v9 위계 간격 기준 (줄 높이 L = 9.5pt×1.42 ≈ 18px) ===== */
+h2{margin:54px 0 6px;break-after:avoid}
+h2.brk{margin-top:0}
+h3{margin:32px 0 4px;break-after:avoid}
+.l1{margin:18px 0 0;padding-left:15px;text-indent:-15px}
+.l2{margin:9px 0 0;padding-left:29px;text-indent:-14px}
+.l3{margin:5px 0 0;padding-left:39px;text-indent:-10px}
+.l4{margin:3px 0 0;padding-left:47px;text-indent:-8px}
+.l1>.mk{width:15px}.l2>.mk{width:14px}.l3>.mk{width:10px}.l4>.mk{width:8px}
+.l4>.mk{color:var(--sub)}
+.sup{margin:1px 0 0;font-size:8pt;color:var(--sub);line-height:1.35}
+.sup.s1{padding-left:15px}.sup.s2{padding-left:29px}.sup.s3{padding-left:39px}.sup.s4{padding-left:47px}
+
+/* 제목 바로 아래는 제목 아래 간격만 */
+h2+*,h3+*,h2+*>:first-child,h3+*>:first-child{margin-top:0}
+.grid2>div>:first-child,.g1>div>:first-child,.stack>div>:first-child{margin-top:0}
+.grid2,.g1,.stack{margin-top:0}
+h2+.l1,h3+.l1{margin-top:0}
+.inl0{padding-left:15px;margin-top:5px}
+.inl0 table{margin:0}
+table.scale td:nth-child(2),table.scale td:nth-child(3),table.scale td:nth-child(4){text-align:center}
+/* 요약 상자: 같은 비율을 상자 안에서 적용 */
+.summary{padding:8px 12px 9px}
+.summary .sumhd{margin-bottom:0}
+.summary .l1{margin-top:9px}.summary .l1:first-of-type{margin-top:5px}
+.summary .l2{margin-top:4px}
+/* 화면 목차: 장은 크게, 절은 작게 */
+.tree a.ti{margin-top:8px}
+.tree a.ti2{display:block;padding:2px 8px 2px 38px;margin-top:1px;font-size:12px;color:var(--sub);text-decoration:none;border-radius:3px}
+.tree a.ti2:hover{background:var(--bg);color:var(--b)}
+body.screen details{margin-top:30px}
+body.screen summary h2{margin:0 0 6px}
+.stack>div+div{margin-top:32px}
+.stack>div{margin-bottom:0}
+table.scale{break-inside:avoid}
+.inl0{break-inside:avoid}
+/* ===== v10 읽기 여유 복원 (v5 이상) — 줄 높이 L = 10pt × 1.6 ≈ 21px ===== */
+@page{size:A4 landscape;margin:14mm 18mm 15mm 18mm}
+body{font-size:10pt;line-height:1.6;letter-spacing:0}
+body.print{color:#262626}
+table{font-size:8.8pt;line-height:1.5;margin:4px 0 8px}
+table.small{font-size:8.4pt}table.mid{font-size:8.6pt}
+th{padding:6px 8px}
+td{padding:5px 8px}
+table.rcp td{height:40px}
+table.sched td,table.dec td{height:28px}
+.props td,.props th{padding:5px 8px}
+.summary{padding:13px 18px 14px;margin:8px 0 14px}
+.summary .sumhd{margin-bottom:2px}
+.summary .l1{margin-top:8px}.summary .l1:first-of-type{margin-top:6px}
+.summary .l2{margin-top:4px}
+.titlebox{padding:4px 0 8px;margin-bottom:10px}
+h2{font-size:12.5pt;margin:34px 0 8px;padding-bottom:4px}
+h2.brk,h2:first-of-type{margin-top:34px}
+h3{font-size:10.3pt;margin:23px 0 5px}
+.l1{margin:12px 0 0;padding-left:16px;text-indent:-16px}
+.l2{margin:6px 0 0;padding-left:31px;text-indent:-15px}
+.l3{margin:4px 0 0;padding-left:42px;text-indent:-11px}
+.l4{margin:2px 0 0;padding-left:51px;text-indent:-9px}
+.l1>.mk{width:16px}.l2>.mk{width:15px}.l3>.mk{width:11px}.l4>.mk{width:9px}
+.sup{margin:1px 0 0;font-size:8.4pt;line-height:1.45}
+.sup.s1{padding-left:16px}.sup.s2{padding-left:31px}.sup.s3{padding-left:42px}.sup.s4{padding-left:51px}
+.inl0{padding-left:16px;margin-top:6px}
+h2+*,h3+*,h2+*>:first-child,h3+*>:first-child,.grid2>div>:first-child,.g1>div>:first-child,.stack>div>:first-child{margin-top:0}
+h2+.l1,h3+.l1{margin-top:0}
+.stack>div+div{margin-top:23px}
+.grid2{gap:24px}.g1{gap:24px}
+.note,.panel{margin-top:6px;margin-bottom:6px}
+.panel{padding:6px 10px}
+.att{margin-top:18px;padding-top:8px}
+h2,h3{break-after:avoid;break-inside:avoid}
+.vbox,.hbar,.panel{break-inside:avoid}
+body.screen{font-size:15px;line-height:1.65}
+body.screen table{font-size:13.5px}
+body.screen main{max-width:1240px}
+.grid2,.g1{break-inside:avoid}
+.grid2+.grid2{margin-top:23px}
+table+.panel,table+.note,table+div>.panel{break-before:avoid}
+tbody tr:nth-child(2),tbody tr:nth-child(3),tbody tr:nth-last-child(1),tbody tr:nth-last-child(2){break-before:avoid}
+.l1:has(+.l2){break-after:avoid} .l1:has(+table),.l1:has(+.inl0),.l1:has(+div table){break-after:avoid}
+.grid2.g3{grid-template-columns:1.3fr 1fr} table.rcp td{height:36px}
+.summary{background:#f4f4f4;border-left:3px solid #002d9c}.sumhd{color:#002d9c}
+h2 .no{background:#002d9c;border-radius:0}h2{border-bottom-color:#161616}.titlebox{border-bottom-color:#161616}
+.fs{background:#f4f4f4;color:#393939}.chip.a{background:#fff;border-color:#c6c6c6;color:#002d9c}.vt{background:#f4f4f4;color:#525252}
+thead th,th{background:#e0e0e0;color:#161616}body,td{font-weight:400}
+/* 템플릿 공통 추가 */
+.todo{display:flex;align-items:center;gap:10px;border:1px solid #c6c6c6;border-left:4px solid #002d9c;background:#fff;padding:8px 14px;margin:0 0 12px;font-size:10pt}
+.todo .tl{font-weight:800;color:#002d9c;white-space:nowrap}
+.gd{color:#6f6f6f;font-style:normal}
+.gd::before{content:'〔'}.gd::after{content:'〕'}
+.doctype{font-size:8pt;color:#525252;font-weight:600;letter-spacing:1px;margin-bottom:2px}
+table.depth td:first-child{text-align:center;font-weight:600}
+table.kv td:first-child{font-weight:600;background:#f4f4f4}
+h2{align-items:center}
+h2 .no{width:34px;min-width:34px;padding:1px 0;text-align:center;box-sizing:border-box}
+h2 .dp{margin-left:auto;display:inline-block;height:15px;line-height:15px;padding:0 6px;border:1px solid #c6c6c6;background:#f4f4f4;color:#525252;font-size:7.6pt;font-weight:600;border-radius:3px}
+table.opt td{height:46px}
+table.sched td,table.dec td,table.chk td,table.kv td{height:34px}
+table.chk td:nth-child(2){text-align:left}table.chk td:last-child{text-align:center}
+table.kv.rcp td{height:34px}
+.summary{background:#f4f4f4;border-left:3px solid #002d9c}.sumhd{color:#002d9c}
+h2 .no{background:#002d9c;border-radius:0}h2{border-bottom-color:#161616}.titlebox{border-bottom-color:#161616}
+.fs{background:#f4f4f4;color:#393939}.chip.a{background:#fff;border-color:#c6c6c6;color:#002d9c}.vt{background:#f4f4f4;color:#525252}
+thead th,th{background:#e0e0e0;color:#161616}body,td{font-weight:400}
+
+.pbk{break-before:page;height:0}
+h2:has(+h3){margin-top:0}
+table.props td{white-space:nowrap}
+
+/* 쪽 넘김: 표는 행 단위로 넘기고 머리 반복, 장 제목+표 머리+2행은 앞 쪽에 붙임 */
+tbody tr:nth-child(3),tbody tr:nth-last-child(2){break-before:auto}
+tbody tr:nth-child(2),tbody tr:nth-last-child(1){break-before:avoid}
+thead{display:table-header-group}
+.l2.last,.l3.last,.l4.last,.sup{break-before:avoid}
+.grid2,.g1,.stack{break-inside:auto}
+table.kv.rcp td{padding:2px 8px}
+.att{margin-top:12px;padding-top:6px}
+/* ===== 양식 v2 추가 규칙 (v10-A 기준 위에 얹음) ===== */
+.doctype{display:flex;align-items:center;gap:8px}
+.tag-ex,.tag-tp{display:inline-block;height:15px;line-height:13px;padding:0 6px;font-size:7.6pt;font-weight:600;border-radius:3px;border:1px solid #c6c6c6;letter-spacing:0}
+.tag-tp{background:#002d9c;color:#fff;border-color:#002d9c}
+.tag-ex{background:#fff;color:#525252}
+.exm{display:inline-block;height:15px;line-height:13px;padding:0 5px;font-size:7.6pt;font-weight:600;color:#525252;border:1px dashed #8d8d8d;border-radius:3px;vertical-align:middle;white-space:nowrap}
+.gd{font-weight:400}
+.cg{font-size:8.4pt;line-height:1.45;color:#6f6f6f;margin:0 0 8px}
+.cg b{color:#525252;font-weight:600}
+td .cc{display:flex;align-items:center;gap:8px;text-align:left}
+td .cc .loz{flex:0 0 auto}
+table.cmp td{height:52px}
+table.cmp td:first-child{font-weight:600;background:#f4f4f4;text-align:left}
+table.cmp th.rec{background:#002d9c;color:#fff}
+table.cmp td.rec{background:#f4f7ff}
+table.cmp th{vertical-align:middle}
+table.dec td.opts{text-align:left;line-height:1.5}
+table.dec td.l{text-align:left}
+table.dec td.cn{text-align:center}
+.scqa{display:flex;align-items:stretch;gap:0}
+.sq{flex:1 1 0;border:1px solid #c6c6c6;background:#fff;position:relative;display:flex;flex-direction:column}
+.sq+.sq{margin-left:26px}
+.sq+.sq::before{content:'';position:absolute;left:-26px;top:50%;width:26px;height:0;border-top:2px solid #525252}
+.sq+.sq::after{content:'';position:absolute;left:-8px;top:calc(50% - 5px);border-left:8px solid #525252;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.sq .sh{height:26px;display:flex;align-items:center;gap:7px;padding:0 10px;background:#e0e0e0;font-weight:700;font-size:9.5pt}
+.sq .sh i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#161616;color:#fff;font-size:8pt}
+.sq.a .sh{background:#002d9c;color:#fff}.sq.a .sh i{background:#fff;color:#002d9c}
+.sq.a{border-color:#002d9c}
+.sq .sb{padding:8px 10px;font-size:9.4pt;line-height:1.55;flex:1}
+.vizbox{border:1px solid #e0e0e0;padding:8px 12px 6px;background:#fff;break-inside:avoid;margin:0}
+.vizhd{display:flex;align-items:center;gap:8px;font-weight:700;font-size:9.6pt;margin:0 0 4px}
+.vizhd .exm{margin-left:auto}
+.lg{display:flex;gap:14px;font-size:8.4pt;color:#525252;margin:0 0 2px;align-items:center}
+.lg span{display:inline-flex;align-items:center;gap:5px}
+.lg i{display:inline-block;width:14px;height:0;border-top:3px solid #002d9c}
+.lg i.g{border-top:2px dashed #8d8d8d}
+.lg i.bx{height:10px;width:10px;border:0;background:#002d9c}
+svg.viz{display:block;width:100%;height:auto}
+svg.viz text{font-family:Pretendard,'Noto Sans KR',sans-serif;font-size:11px;fill:#393939}
+svg.viz .m{fill:#6f6f6f}svg.viz .b{font-weight:700}svg.viz .w{fill:#fff}svg.viz .n{fill:#002d9c}svg.viz .s{font-size:10px}
+svg.viz .gd2{fill:#6f6f6f}
+.src{font-size:8.4pt;line-height:1.45;color:#6f6f6f;margin:2px 0 0}
+.pb{display:flex;align-items:center;gap:8px}
+.pb .tr{flex:1;height:10px;background:#e0e0e0;position:relative}
+.pb .fl{position:absolute;left:0;top:0;bottom:0;background:#002d9c}
+.pb .nn{font-weight:600;white-space:nowrap;min-width:30px;text-align:right}
+table.prog td{height:40px}
+table.prog td.l{text-align:left}
+table.prog td.cn{text-align:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.cols>div>:first-child{margin-top:0}
+.cols h2{margin-top:0}
+.cols h2.t2{margin-top:23px}
+.chk2 td{height:30px}
+.chk2 td.c{text-align:center;color:#6f6f6f;width:5%}
+.chk2 td.t{text-align:left;width:45%}
+.bx0{border:1px solid #c6c6c6;border-left:4px solid #002d9c;padding:6px 14px;margin:8px 0 0;background:#fff;font-size:9.4pt}
+@media screen{body{max-width:1060px;margin:0 auto;padding:30px 36px;background:#fff}}
+body.p3col{}
+.blk{break-inside:avoid}
+.ckg{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin-top:6px;border:1px solid #e0e0e0;padding:8px 14px}
+.ckg div{display:flex;gap:8px;line-height:1.45;font-size:9.4pt}.ckm{font-weight:700;color:#002d9c}
+h3.ck{margin-top:14px}
+
+/* ===== As-Is / To-Be 공통 컴포넌트 ===== */
+.verline{margin-left:auto;font-size:8.4pt;font-weight:400;color:#393939;letter-spacing:0}
+.verline b{font-weight:700;color:#002d9c}
+.verline .vc{display:inline-block;margin-left:6px;vertical-align:middle;height:15px;line-height:13px;padding:0 6px;border:1px solid #c6c6c6;background:#f4f4f4;color:#525252;font-size:7.6pt;font-weight:600;border-radius:3px}
+table.atb{margin:0 0 4px}
+table.atb th.as{background:#e0e0e0;color:#393939}
+table.atb th.to{background:#002d9c;color:#fff}
+table.atb th.to2{background:#525252;color:#fff}
+table.atb td{vertical-align:middle;text-align:left;line-height:1.5}
+table.atb td.k{background:#f4f4f4}
+table.atb td.k .cc{gap:7px}
+table.atb td.as{color:#525252}
+table.atb td.to{border-left:3px solid #002d9c;background:#fff}
+table.atb td.to.rec{background:#f4f7ff}
+table.atb td.why2{color:#393939}
+table.atb td .why{margin-top:3px;font-size:8.4pt;color:#6f6f6f;line-height:1.45}
+mark.n{background:#dbe4ff;color:#161616;padding:0 2px;font-weight:600}
+del.o{background:#ececec;color:#6f6f6f;text-decoration:line-through;text-decoration-color:#8d8d8d;padding:0 2px}
+.atb-wrap{break-inside:avoid}
+.atf{display:grid;grid-template-columns:1fr 26px 1fr;align-items:stretch;margin:0 0 8px}
+.atf .pn{border:1px solid #c6c6c6;background:#fff;padding:0 0 4px}
+.atf .ph{height:24px;display:flex;align-items:center;padding:0 10px;font-weight:700;font-size:9.4pt}
+.atf .ph.as{background:#e0e0e0}.atf .ph.to{background:#002d9c;color:#fff}
+.atf .pn svg{padding:6px 10px 0}
+.atf .arw{position:relative}
+.atf .arw::after{content:'';position:absolute;left:3px;top:calc(50% - 10px);border-left:20px solid #002d9c;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.cd{font-size:1.22em;line-height:1;font-weight:700}
+svg.viz .cdv{font-size:13px;font-weight:700}
+.lgd{display:flex;gap:14px;font-size:8.4pt;color:#525252;margin:0 0 6px;align-items:center}
+/* ===== v3 보완: 휴대폰 요약·상단 배치·작업 중 막대·결정별 비교·휴대폰 화면 ===== */
+.propw{margin:0 0 6px}.propw table.props{margin:0}.propw table.props+table.props{border-top:0}
+table.props td{white-space:normal}
+.topg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:10px;align-items:stretch;margin:0 0 2px}
+.topg .summary{margin:0;height:100%}
+.tg-l{display:flex;flex-direction:column;gap:8px}.tg-l .todo{margin:0}
+.tg-l .summary{flex:1}
+.mob{border:1px solid #c6c6c6;border-top:3px solid #393939;background:#fff;padding:6px 10px 6px;font-size:8.6pt;line-height:1.45}
+.mobhd{font-weight:800;color:#161616;font-size:9pt;margin:0 0 3px;display:flex;align-items:baseline;gap:6px}
+.mobhd span{font-weight:500;color:#6f6f6f;font-size:7.8pt}
+.mob ol{margin:0;padding-left:16px}.mob li{margin:1px 0}
+.pb .tr{overflow:hidden}
+.pb .fw{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,#a6c8ff 0,#a6c8ff 3px,#d0e2ff 3px,#d0e2ff 6px)}
+.pb .nn{min-width:44px}.pb .wip{font-weight:500;color:#0043ce;font-size:7.8pt}
+.dhd{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-weight:700;font-size:10pt}
+.dhd .dn{display:inline-flex;align-items:center;justify-content:center;height:18px;padding:0 7px;background:#393939;color:#fff;font-size:8pt;font-weight:700}
+.dhd .dd{margin-left:auto;font-weight:400;font-size:8.4pt;color:#525252}
+table.dcmp td{vertical-align:middle;text-align:left;line-height:1.45;height:30px}
+table.dcmp td:first-child{background:#f4f4f4;font-weight:600}
+table.dcmp td.as{color:#525252;background:#fafafa}
+table.dcmp td.rec{background:#f4f7ff}
+table.dcmp th.as{background:#e0e0e0}
+table.dcmp th.rec{background:#002d9c;color:#fff}
+table.dcmp th.alt{background:#525252;color:#fff}
+.rt{display:inline-block;min-width:30px;text-align:center;margin-right:5px}
+.crit{font-size:8.2pt;line-height:1.45;color:#525252;margin:2px 0 0}
+table.dec td.l,table.prog td.l,table.risk td.l{text-align:left}
+table.risk td{vertical-align:middle;height:36px}
+table.risk td .why{font-size:8.4pt;color:#525252;line-height:1.4;margin-top:2px}
+table.chk3 td{height:32px;vertical-align:middle}table.chk3 td:nth-child(2),table.chk3 td:nth-child(3){text-align:left}
+.lim{font-size:8.2pt;color:#525252;border:1px dashed #a8a8a8;padding:4px 10px;margin:6px 0 0;line-height:1.45}
+.lim b{color:#161616}
+.svgw{width:100%}
+.flow2{border:1px solid #c6c6c6;padding:4px 8px 2px;background:#fff}
+.flow2 .lgd2{display:flex;gap:14px;font-size:8pt;color:#525252;align-items:center;margin:2px 0 0}
+.flow2 .lgd2 i{display:inline-block;width:18px;height:10px;margin-right:4px;vertical-align:-1px}
+.cmpline{font-size:8.6pt;line-height:1.5;color:#393939;margin:4px 0 0}
+.cols.c64{grid-template-columns:1.15fr 1fr}
+.endbar{height:0}
+@media print{.scr-only{display:none}}
+@media screen{.ovw{display:none;position:sticky;top:0;z-index:9;background:#da1e28;color:#fff;font-weight:700;padding:6px 12px;margin:0 0 8px}}
+
+table.props th{white-space:nowrap;width:auto;padding:3px 8px}
+table.dcmp td{height:27px}
+table.rcp td{height:30px}
+.dhd{margin:8px 0 3px}
+table.props{table-layout:auto}table.props th,table.props td{height:28px}table.props td{white-space:nowrap}
+
+.lg i.g0{height:9px;width:14px;border:1.2px solid #525252;background:#fff}
+.cols.ceo{grid-template-columns:1fr 1fr;align-items:stretch}
+.cols.ceo>div{display:flex;flex-direction:column}
+.cols.ceo>div>.vizbox:last-child{flex:1}
+.vsub{margin-left:8px;font-weight:400;font-size:8pt;color:#6f6f6f}
+.cols.ceo .vizbox{padding:5px 10px 4px}
+.cols.ceo .vizhd{margin:0 0 2px}
+
+table.dcmp td{height:25px;padding:2px 6px}
+.rolehd{margin:10px 0 3px;font-weight:600}.rolehd{color:#161616}
+table.role td{height:28px;text-align:center}table.role td .who{justify-content:center}
+.cols>div>h2:first-child{margin-top:0}
+.att{margin-top:8px;padding-top:4px}
+th .gd{color:inherit;opacity:.8}
+.blk>.cols:first-child{margin-top:30px}
+.cols.c55{grid-template-columns:1fr 1fr;gap:24px}
+.cols.c55 .dhd{margin-top:0;height:24px}
+.scqa.v{flex-direction:column;gap:6px}
+.scqa.v .sq{flex-direction:row;align-items:stretch}
+.scqa.v .sq+.sq{margin-left:0}
+.scqa.v .sq+.sq::before,.scqa.v .sq+.sq::after{display:none}
+.scqa.v .sq .sh{height:auto;width:74px;flex:0 0 74px;padding:4px 8px}
+.scqa.v .sq .sb{padding:4px 10px;font-size:9.2pt;line-height:1.5}
+.cols.c55 table.atb td{line-height:1.38;padding:3px 6px}
+.cols.c55 table.atb td .why{margin-top:1px}
+.blk .att{margin-top:6px}
+table.dec td{height:28px}
+.vizbox.svgw{padding:6px 10px 4px}
+.cmpline{line-height:1.35;margin-top:1px}
+table.prog td{height:30px}
+table.atb+.cols,.cg+table.atb+.cols{margin-top:26px}
+.blk+.cols{margin-top:26px}
+
+.chgslot{margin:1px 0 3px}
+.chgslot.slim .chgh{margin:0;font-size:8.4pt;line-height:1.3}
+.chgslot.slim table.atb th,.chgslot.slim table.atb td{height:18px;padding:0 5px;line-height:1.25;font-size:8pt}
+.chgslot.slim table.atb{margin:0}
+
+.chgslot .chgh{font-weight:700;font-size:9.2pt;margin:0 0 3px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.chgslot .chi{font-weight:400;font-size:8pt;color:#525252}
+.chgslot.one{font-size:8.2pt;line-height:1.4;color:#393939;border:1px dashed #a8a8a8;padding:2px 8px;margin:1px 0 3px}
+.chgslot table.atb td{height:26px;padding:2px 6px}
+.mobalt{display:none}
+.exnote{color:#525252}
+.nw{white-space:nowrap}
+.whyline{font-size:8.6pt;color:#393939;margin:0 0 4px;line-height:1.4}
+table.risk td:last-child,table.dec td:nth-child(5),table.sched td:nth-child(4){white-space:nowrap}
+@media print{
+  .mobhd span{display:none}
+  .mobalt,.chi{display:none}
+  body.ceo-one-page .mob,body.ceo-one-page .tg-r{display:none!important}
+  body.ceo-one-page .topg{grid-template-columns:1fr}
+  body.ceo-one-page table.risk td{height:28px;padding:2px 6px}
+  body.ceo-one-page .topg .summary{height:auto;padding:8px 14px}
+  body.ceo-one-page h2{margin:8px 0 4px}
+  body.ceo-one-page .cols.ceo .vizbox{padding:3px 8px 2px}
+  body.ceo-one-page .whyline{margin:0;padding:0;line-height:1.3}
+  body.ceo-one-page .summary{padding:4px 12px 6px!important;height:auto!important}
+  body.ceo-one-page .summary .sumhd{margin:0 0 2px}
+  body.ceo-one-page .tg-l .summary{flex:none}
+  body.ceo-one-page .topg{min-height:0}
+  body.ceo-one-page .chgslot.slim table.atb td{height:16px}
+
+}
+table.chk3 td{height:28px;padding:2px 6px}
+
+.vizbox,svg.viz{overflow:visible}
+
+/* ----- 휴대폰 화면(폭 600px 이하): 한 열, 본문 15px 이상, 표는 카드로 ----- */
+@media screen and (max-width:600px){
+  body.print{max-width:none;padding:14px 14px 40px;font-size:15px;line-height:1.6;display:flex;flex-direction:column}
+  body.print *{font-size:15px}
+  .doctype{order:-4;flex-wrap:wrap;font-size:13px!important;letter-spacing:0}
+  .doctype *{font-size:13px!important}
+  .verline{margin-left:0;width:100%}
+  .titlebox{order:-3;flex-wrap:wrap}
+  .title,.title *{font-size:22px!important;line-height:1.35}
+  .topg{order:-2;display:flex;flex-direction:column;gap:10px}
+  .tg-r{order:-1}
+  .mob{font-size:15px;border-top-width:4px;padding:10px 12px}
+  .mobhd,.mobhd *{font-size:16px!important}.mobhd span{font-size:15px!important}
+  .mob ol{padding-left:22px}.mob li{margin:4px 0}
+  .propw{order:-1}
+  h2,h2 *{font-size:18px!important}
+  h2 .no{width:auto;min-width:30px;padding:2px 6px}
+  .dhd,.dhd *{font-size:16px!important}.dhd{flex-wrap:wrap}.dhd .dd{margin-left:0;width:100%}
+  .cols,.cols.c64{display:block}
+  .cols>div+div{margin-top:18px}
+  table,thead,tbody,tr,td,th{display:block;width:100%!important}
+  table{table-layout:auto;border:0;margin:6px 0 10px}
+  colgroup{display:none}
+  thead{display:none}
+  tbody tr{border:1px solid #c6c6c6;margin:0 0 10px;padding:6px 10px;background:#fff}
+  td{border:0!important;height:auto!important;padding:4px 0!important;text-align:left!important;background:none!important}
+  td[data-label]:not([data-label=""])::before{content:attr(data-label);display:block;font-size:13px;font-weight:700;color:#525252;margin-bottom:1px}
+  table.props tr{display:grid;grid-template-columns:minmax(7.5em,auto) 1fr;border:0;padding:0;margin:0}
+  table.props th,table.props td{display:block;border:0;border-bottom:1px solid #e0e0e0!important;padding:6px 8px!important;text-align:left;height:auto!important;width:auto!important;white-space:normal!important;overflow:visible}
+  table.props th{background:#f4f4f4;font-weight:700}
+  .loz,.chip,.tag-ex,.tag-tp,.vc,.exm,.av{font-size:12px!important;line-height:18px;height:auto}
+  .cg,.cg *,.src,.src *,.crit,.crit *,.sup,.sup *,.why,.lim,.lim *,.cmpline,.cmpline *,.doctype,.doctype *,.mobhd *,.sq .sh,.sq .sh *,.sq .sb,.pb .wip{font-size:15px!important}
+  .doctype .loz,.loz,.av,.cd{font-size:13px!important}
+  table.props td{white-space:normal!important;word-break:keep-all;overflow-wrap:anywhere}
+  .svgw,.vizbox,.flow2{overflow:visible}
+  .svgw svg,.vizbox svg,.flow2 svg{min-width:0!important;width:100%!important;height:auto!important;max-width:100%}
+  .vizprint.wide{display:none}
+  .mobalt{display:block;margin:8px 0 12px;padding:10px 12px;border:1px solid #c6c6c6;background:#fff;font-size:15px!important;line-height:1.55}
+  .mobalt,.mobalt *{font-size:15px!important}
+  .mobalt b{display:block;margin:8px 0 2px}
+  .mobalt b:first-child{margin-top:0}
+  .chgslot,.chgslot *{font-size:15px!important}
+  .chgslot table, .chgslot thead, .chgslot tbody, .chgslot tr, .chgslot td, .chgslot th{display:block;width:100%!important}
+
+  .scqa{flex-direction:column}.sq+.sq{margin-left:0;margin-top:14px}.sq+.sq::before,.sq+.sq::after{display:none}
+  .pb .tr{height:12px}
+  .gt{min-width:0}
+  .l1{padding-left:18px;text-indent:-18px}.l2{padding-left:34px;text-indent:-16px}
+  .mk{width:18px}
+}
+
+.summary{padding-top:10px;padding-bottom:10px}
+</style><body class="print review-report template"><div class="doctype">검토 보고서 <span class="tag-tp">양식</span><span class="verline"><b><span class="gd">V1.x</span></b> · <span class="gd">비교 기준: 지난 버전·기준 문서</span> 대비 변경 <b><span class="gd">n</span></b>건 <span class="vc">추가 · 변경 · 삭제 건수</span></span></div><div class="titlebox"><div class="title"><span class="gd">검토 대상</span> 검토 보고</div><span class="loz moved bold">승인 요청</span></div><div class="propw"><table class="props"><tr><th>작성</th><td><span class="gd">작성자</span></td><th>보고 대상</th><td><span class="gd">1명</span></td><th>작성일</th><td><span class="gd">2026. 0. 0.(요일)</span></td><th>회신 기한</th><td><span class="gd">날짜(요일) 시각</span></td><th>깊이</th><td><span class="gd">하·중·상</span></td></tr></table><table class="props"><tr><th>적용 범위</th><td><span class="gd">검토가 다루는 곳</span></td><th>검토 방법</th><td><span class="gd">무엇을 무엇과 대조했나</span></td><th>검토 한계</th><td><span class="gd">확인 못 한 것</span></td></tr></table></div><div class="topg"><div class="tg-l"><div class="todo"><span class="tl">요청</span><span><span class="gd">보고 대상 · 무엇을 언제까지 · 회신 방법</span></span></div><div class="summary"><div class="sumhd">요 약</div><div class="l1"><span class="mk">□</span><b>결론</b>: <span class="gd">질문에 대한 답 한 문장 — 요약 결론·답 칸·논리 구조도 맨 위에 같은 문장</span></div><div class="l1"><span class="mk">□</span><b>문제·위험</b>: <span class="gd">나쁜 소식을 먼저. 해결되지 않은 문제와 영향(수치)</span></div><div class="l1"><span class="mk">□</span><b>근거</b>: <span class="gd">결론을 받치는 이유 2~3개(Ⅲ 논리 구조도의 가운데 줄과 같게)</span></div><div class="l1"><span class="mk">□</span><b>요청사항</b>: <span class="gd">건의 사항 건수와 내용(Ⅳ와 같게)</span></div></div></div><div class="tg-r"><div class="mob"><div class="mobhd">휴대폰 요약 <span>메신저로 그대로 보냄 · 3~5줄</span></div><ol><li><span class="gd">요청 종류·건수 · 회신 기한</span></li><li><span class="gd">결론 한 줄</span></li><li><span class="gd">가장 강한 근거 한 줄(수치)</span></li><li><span class="gd">건의 사항</span></li></ol></div></div></div><div class="chgslot slim"><div class="chgh">지난 보고 대비 변경(V1.1부터) · As-Is(변경 전) → To-Be(변경 후)<span class="chi">작성 안내: V1.0은 「다음 버전의 비교 기준은 이 버전」 한 줄만 둠. 수치는 전 → 후.</span></div><table class="atb chgs"><tbody><tr><td class="k"><span class="loz inprogress">변경</span> <span class="gd">항목</span></td><td class="as"><span class="gd">지난 보고 값</span></td><td class="to"><span class="gd">이번 — </span><mark class="n">바뀐 값</mark></td><td><span class="gd">이유</span></td></tr><tr><td class="k"><span class="loz success">추가</span> <span class="gd">새 항목</span></td><td class="as"><span class="gd">없음</span></td><td class="to"><mark class="n"><span class="gd">새로 생김</span></mark></td><td><span class="gd">이유</span></td></tr></tbody></table></div><div class="blk"><h2 id="sⅠ"><span class="no">Ⅰ</span>현행 대비 개선안 (As-Is → To-Be)</h2><div class="cg"><b>작성 안내</b> 위는 현행, 아래는 개선안. 표시(변경·추가·삭제) 수 = 아래 표 행 수. 버전 간 변경이 아님.</div><div class="vizprint wide"><div class="flow2 svgw"><svg class="viz" viewBox="0 0 984 156" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#525252"/></marker></defs><rect x="0" y="6" width="58" height="34" fill="#e0e0e0"/><text x="29" y="27.0" text-anchor="middle" class="b">As-Is</text><rect x="0" y="86" width="58" height="34" fill="#002d9c"/><text x="29" y="107.0" text-anchor="middle" class="w b">To-Be</text><rect x="70.0" y="6" width="198.5" height="34" fill="#fff" stroke="#525252" stroke-width="1.2"/><text x="169.25" y="27.0" text-anchor="middle" class="gd2"><tspan class="cdv">①</tspan> 시작(지시 주체)</text><rect x="308.5" y="6" width="198.5" height="34" fill="#fff" stroke="#525252" stroke-width="1.2"/><text x="407.75" y="27.0" text-anchor="middle" class="gd2"><tspan class="cdv">②</tspan> 작업 단계(담당)</text><polyline points="268.5,23.0 306.5,23.0" fill="none" stroke="#525252" stroke-width="1.4" marker-end="url(#ar)"/><rect x="547.0" y="6" width="198.5" height="34" fill="#fff" stroke="#525252" stroke-width="1.2"/><text x="646.25" y="27.0" text-anchor="middle" class="gd2"><tspan class="cdv">③</tspan> 검토 단계(담당)</text><polyline points="507.0,23.0 545.0,23.0" fill="none" stroke="#525252" stroke-width="1.4" marker-end="url(#ar)"/><rect x="785.5" y="6" width="198.5" height="34" fill="#fff" stroke="#525252" stroke-width="1.2"/><text x="884.75" y="27.0" text-anchor="middle" class="gd2"><tspan class="cdv">④</tspan> 결정</text><polyline points="745.5,23.0 783.5,23.0" fill="none" stroke="#525252" stroke-width="1.4" marker-end="url(#ar)"/><rect x="547.0" y="48" width="198.5" height="26" fill="#fff" stroke="#a8a8a8" stroke-width="1.2" stroke-dasharray="5 3"/><text x="646.25" y="65.0" text-anchor="middle" class="m">(없음 — 새 단계 자리)</text><line x1="0" y1="74" x2="984" y2="74" stroke="#c6c6c6" stroke-width="1"/><rect x="70.0" y="86" width="198.5" height="34" fill="#fff" stroke="#525252" stroke-width="1.2"/><text x="169.25" y="107.0" text-anchor="middle" class="gd2"><tspan class="cdv">①</tspan> 시작</text><rect x="308.5" y="86" width="198.5" height="34" fill="#edf2ff" stroke="#002d9c" stroke-width="2"/><text x="407.75" y="107.0" text-anchor="middle" class="gd2 b"><tspan class="cdv">②</tspan> 작업 단계(변경 후)</text><rect x="471.0" y="78" width="32" height="15" fill="#e5ecff" stroke="#002d9c" stroke-width="0.8"/><text x="487.0" y="89" text-anchor="middle" class="s b" style="fill:#002d9c">변경</text><polyline points="268.5,103.0 306.5,103.0" fill="none" stroke="#525252" stroke-width="1.4" marker-end="url(#ar)"/><rect x="547.0" y="86" width="198.5" height="34" fill="#fff" stroke="#525252" stroke-width="1.2"/><text x="646.25" y="107.0" text-anchor="middle" class="gd2"><tspan class="cdv">③</tspan> 검토 단계</text><polyline points="507.0,103.0 545.0,103.0" fill="none" stroke="#525252" stroke-width="1.4" marker-end="url(#ar)"/><rect x="785.5" y="86" width="198.5" height="34" fill="#fff" stroke="#525252" stroke-width="1.2"/><text x="884.75" y="107.0" text-anchor="middle" class="gd2"><tspan class="cdv">④</tspan> 결정</text><polyline points="745.5,103.0 783.5,103.0" fill="none" stroke="#525252" stroke-width="1.4" marker-end="url(#ar)"/><rect x="547.0" y="128" width="198.5" height="26" fill="#edf2ff" stroke="#002d9c" stroke-width="2" stroke-dasharray="5 3"/><text x="646.25" y="145.0" text-anchor="middle" class="gd2">새 단계(병렬)</text><rect x="709.5" y="120" width="32" height="15" fill="#defbe6" stroke="#0e6027" stroke-width="0.8"/><text x="725.5" y="131" text-anchor="middle" class="s b" style="fill:#0e6027">추가</text><polyline points="407.8,120 407.8,141.0 545.0,141.0" fill="none" stroke="#525252" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#ar)"/><polyline points="745.5,141.0 884.8,141.0 884.8,122" fill="none" stroke="#525252" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#ar)"/></svg></div></div><div class="mobalt"><span class="gd">휴대폰에서는 아래 「현행 대비 개선안」 표를 본다.</span></div></div><div class="blk"><div class="cols c55"><div><table class="atb"><colgroup><col style="width:20%"><col style="width:33%"><col style="width:47%"></colgroup><thead><tr><th>Ⅰ 현행 대비 개선 <span class="gd">n</span>건</th><th class="as">As-Is(변경 전)</th><th class="to">To-Be(변경 후)</th></tr></thead><tbody><tr><td data-label="구분" class="k"><div class="cc"><span class="loz inprogress">변경</span><b><span class="gd">단계명</span></b></div></td><td data-label="As-Is(변경 전)" class="as"><span class="gd">현행(사실, 기준일)</span></td><td data-label="To-Be(변경 후)" class="to"><span class="gd">개선 후 — </span><mark class="n">바뀐 낱말</mark><div class="why">이유: <span class="gd">바꾸는 이유 한 줄</span></div></td></tr><tr><td data-label="구분" class="k"><div class="cc"><span class="loz success">추가</span><b><span class="gd">새 단계</span></b></div></td><td data-label="As-Is(변경 전)" class="as"><span class="gd">없음</span></td><td data-label="To-Be(변경 후)" class="to"><mark class="n"><span class="gd">추가되는 내용</span></mark><div class="why">이유: <span class="gd">추가 이유</span></div></td></tr></tbody></table></div><div><h2 id="sⅡ"><span class="no">Ⅱ</span>검토 배경 (상황 → 문제 → 질문 → 답)</h2><div class="scqa v"><div class="sq"><div class="sh"><i>1</i>상황</div><div class="sb"><span class="gd">독자가 동의하는 사실 1~2문장</span></div></div><div class="sq"><div class="sh"><i>2</i>문제</div><div class="sb"><span class="gd">상황을 어렵게 만든 변화·문제</span></div></div><div class="sq"><div class="sh"><i>3</i>질문</div><div class="sb"><span class="gd">풀어야 할 질문 1개(의문문)</span></div></div><div class="sq a"><div class="sh"><i>4</i>답</div><div class="sb"><span class="gd">질문에 대한 답 한 문장 — 요약 결론·답 칸·논리 구조도 맨 위에 같은 문장</span></div></div></div></div></div></div><div class="blk"><h2 id="sⅢ"><span class="no">Ⅲ</span>검토 결과 (논리 구조)</h2><div class="cg"><b>작성 안내</b> 결론 → 근거 → 세부. 「사실」(출처 필수)과 「판단」 구분. 칸마다 12자×2줄 이내.</div><div class="vizprint wide"><div class="vizbox svgw"><svg class="viz" viewBox="0 0 984 135" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#525252"/></marker></defs><rect x="162" y="2" width="660" height="36" fill="#002d9c" stroke="#002d9c" stroke-width="1.2"/><text x="492.0" y="24.0" text-anchor="middle" class="w b">결론 — 요약의 결론과 같은 문장(2줄 이내)</text><line x1="492" y1="38" x2="492" y2="44" stroke="#8d8d8d" stroke-width="1.2"/><line x1="152" y1="44" x2="832" y2="44" stroke="#8d8d8d" stroke-width="1.2"/><line x1="152.0" y1="44" x2="152.0" y2="50" stroke="#8d8d8d" stroke-width="1.2"/><rect x="0" y="50" width="304" height="26" fill="#f4f4f4" stroke="#8d8d8d" stroke-width="1.2"/><text x="152.0" y="67.0" text-anchor="middle" class="b">근거 1 — 결론을 받치는 이유</text><line x1="152.0" y1="76" x2="152.0" y2="82" stroke="#8d8d8d" stroke-width="1.2"/><line x1="74.0" y1="82" x2="230.0" y2="82" stroke="#8d8d8d" stroke-width="1.2"/><line x1="74.0" y1="82" x2="74.0" y2="86" stroke="#8d8d8d" stroke-width="1.2"/><rect x="0" y="98" width="148" height="34" fill="#fff" stroke="#8d8d8d" stroke-width="1.2"/><text x="74.0" y="119.0" text-anchor="middle" class="gd2">세부 근거(사실·수치)</text><rect x="0" y="84" width="30" height="15" fill="#002d9c" stroke="#002d9c" stroke-width="1"/><text x="15" y="95" text-anchor="middle" class="w s b">사실</text><line x1="230.0" y1="82" x2="230.0" y2="86" stroke="#8d8d8d" stroke-width="1.2"/><rect x="156" y="98" width="148" height="34" fill="#fff" stroke="#8d8d8d" stroke-width="1.2"/><text x="230.0" y="119.0" text-anchor="middle" class="gd2">판단</text><rect x="156" y="84" width="30" height="15" fill="#fff" stroke="#002d9c" stroke-width="1"/><text x="171" y="95" text-anchor="middle" class="n s b">판단</text><line x1="492.0" y1="44" x2="492.0" y2="50" stroke="#8d8d8d" stroke-width="1.2"/><rect x="340" y="50" width="304" height="26" fill="#f4f4f4" stroke="#8d8d8d" stroke-width="1.2"/><text x="492.0" y="67.0" text-anchor="middle" class="b">근거 2</text><line x1="492.0" y1="76" x2="492.0" y2="82" stroke="#8d8d8d" stroke-width="1.2"/><line x1="414.0" y1="82" x2="570.0" y2="82" stroke="#8d8d8d" stroke-width="1.2"/><line x1="414.0" y1="82" x2="414.0" y2="86" stroke="#8d8d8d" stroke-width="1.2"/><rect x="340" y="98" width="148" height="34" fill="#fff" stroke="#8d8d8d" stroke-width="1.2"/><text x="414.0" y="119.0" text-anchor="middle" class="gd2">세부 근거(사실·수치)</text><rect x="340" y="84" width="30" height="15" fill="#002d9c" stroke="#002d9c" stroke-width="1"/><text x="355" y="95" text-anchor="middle" class="w s b">사실</text><line x1="570.0" y1="82" x2="570.0" y2="86" stroke="#8d8d8d" stroke-width="1.2"/><rect x="496" y="98" width="148" height="34" fill="#fff" stroke="#8d8d8d" stroke-width="1.2"/><text x="570.0" y="119.0" text-anchor="middle" class="gd2">판단</text><rect x="496" y="84" width="30" height="15" fill="#fff" stroke="#002d9c" stroke-width="1"/><text x="511" y="95" text-anchor="middle" class="n s b">판단</text><line x1="832.0" y1="44" x2="832.0" y2="50" stroke="#8d8d8d" stroke-width="1.2"/><rect x="680" y="50" width="304" height="26" fill="#f4f4f4" stroke="#8d8d8d" stroke-width="1.2"/><text x="832.0" y="67.0" text-anchor="middle" class="b">근거 3</text><line x1="832.0" y1="76" x2="832.0" y2="82" stroke="#8d8d8d" stroke-width="1.2"/><line x1="754.0" y1="82" x2="910.0" y2="82" stroke="#8d8d8d" stroke-width="1.2"/><line x1="754.0" y1="82" x2="754.0" y2="86" stroke="#8d8d8d" stroke-width="1.2"/><rect x="680" y="98" width="148" height="34" fill="#fff" stroke="#8d8d8d" stroke-width="1.2"/><text x="754.0" y="119.0" text-anchor="middle" class="gd2">세부 근거(사실·수치)</text><rect x="680" y="84" width="30" height="15" fill="#002d9c" stroke="#002d9c" stroke-width="1"/><text x="695" y="95" text-anchor="middle" class="w s b">사실</text><line x1="910.0" y1="82" x2="910.0" y2="86" stroke="#8d8d8d" stroke-width="1.2"/><rect x="836" y="98" width="148" height="34" fill="#fff" stroke="#8d8d8d" stroke-width="1.2"/><text x="910.0" y="119.0" text-anchor="middle" class="gd2">판단</text><rect x="836" y="84" width="30" height="15" fill="#fff" stroke="#002d9c" stroke-width="1"/><text x="851" y="95" text-anchor="middle" class="n s b">판단</text></svg></div></div><div class="mobalt"><span class="gd">결론과 근거·사실·판단을 글로 적음</span></div><div class="cmpline"><span class="gd">※ 출처: 사실 칸마다 문서명·날짜 / ※ 검토한 다른 안 1~2개와 채택하지 않은 이유</span></div></div><div class="blk"><h2 id="sⅣ"><span class="no">Ⅳ</span>건의 사항</h2><div class="cg"><b>작성 안내</b> 1번은 결론 승인. 회신 기한은 머리줄과 같음.</div><table class="dec c1"><colgroup><col style="width:5%"><col style="width:45%"><col style="width:9%"><col style="width:15%"><col style="width:12%"><col style="width:14%"></colgroup><thead><tr><th>번호</th><th>건의 사항</th><th>권고</th><th>담당</th><th>회신 기한</th><th>승인 후 조치</th></tr></thead><tbody><tr><td data-label="번호">1</td><td data-label="건의 사항"><span class="gd">결론 승인 항목 한 문장</span></td><td data-label="권고"><span class="loz success bold">권고</span> <span class="gd">승인</span></td><td data-label="담당"><span class="gd">결정·이행</span></td><td data-label="회신 기한"><span class="gd">회신 기한과 같음</span></td><td data-label="승인 후 조치"><span class="gd">적용 시점</span></td></tr><tr><td data-label="번호">2</td><td data-label="건의 사항" class="l"><span class="gd">판단 요청 한 문장</span></td><td data-label="권고"><span class="loz success bold">권고</span> <span class="gd">승인</span></td><td data-label="담당"><span class="gd">결정·이행</span></td><td data-label="회신 기한"><span class="gd">회신 기한과 같음</span></td><td data-label="승인 후 조치"><span class="gd">적용 시점</span></td></tr></tbody></table><div class="att"><b>붙임</b> <span class="gd">근거 자료 1부.  끝.</span></div></div></body></html>
