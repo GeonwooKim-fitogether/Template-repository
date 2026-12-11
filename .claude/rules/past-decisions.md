@@ -26,7 +26,7 @@ paths:
   "skills": [
     {
       "name": "progress-dashboard",
-      "decision": "decisions.md 결정 1 (2026-08-27) — 현황판을 정본 하나로 통일한다",
+      "decision": "decisions.md 결정 1 (2026-08-27) — 진행상황 보고를 정본 하나로 통일한다",
       "instead": "workflows/board/cards/ 의 카드를 고치고 node workflows/board/build.mjs 로 조립한다"
     }
   ],
