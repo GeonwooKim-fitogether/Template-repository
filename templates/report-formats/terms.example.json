@@ -1,13 +1,16 @@
 {
-  "$comment": "용어표 견본. 쓰는 저장소는 이 파일을 .claude/terms.json 으로 복사하고, 사용자와 정한 말만 남긴다. terms-guard.py 가 banned 의 말을 Write · Edit · Artifact 에서 막는다. 규칙: .claude/rules/report-format.md 2절",
+  "$comment": "용어표 견본. 쓰는 저장소는 이 파일을 .claude/terms.json 으로 복사하고, 사용자와 정한 말만 남긴다. terms-guard.py 가 banned 의 말을 Write · Edit · Artifact 에서 막는다. banned 는 Template 저장소 .claude/terms.json 의 원장 금지어 7개와 같다. 규칙: .claude/rules/ledger.md 6장 · 부록 B",
   "agreed": [
     {"term": "Raw data", "meaning": "가공하지 않은 측정 기록", "source": "시험 문서"}
   ],
   "banned": [
-    {"word": "원값", "instead": "Raw data", "decision": "2026-11-13 사용자 지시"},
-    {"word": "모터 없음", "decision": "2026-11-13 사용자 지시, 정한 운전 이름으로 쓴다"},
-    {"word": "판", "pattern": "(?<![가-힣])판(?![가-힣])", "decision": "2026-11-13 사용자 지시"},
-    {"word": "정본", "instead": "시험 문서", "decision": "2026-11-13 사용자 지시"}
+    {"word": "창고", "instead": "Template 저장소", "decision": "원장 v1.4 6장 용어표 (2026-12-11 건우님 승인)"},
+    {"word": "넓힘", "instead": "권한 확대", "decision": "원장 v1.4 6장 용어표 (2026-12-11 건우님 승인)"},
+    {"word": "관문", "instead": "검토 단계", "decision": "원장 v1.4 6장 용어표 (2026-12-11 건우님 승인)"},
+    {"word": "CEO", "instead": "건우님", "decision": "원장 v1.4 6장 용어표 (2026-12-11 건우님 승인)"},
+    {"word": "결정 대기", "instead": "건우님 확인", "decision": "원장 v1.4 6장 용어표 (2026-12-11 건우님 승인)"},
+    {"word": "판", "pattern": "(?<![가-힣])판(?![가-힣])", "instead": "버전", "decision": "원장 v1.4 6장 용어표 (2026-12-11 건우님 승인)"},
+    {"word": "현황판", "instead": "진행상황 보고", "decision": "원장 v1.4 6장 용어표 (2026-12-11 건우님 승인)"}
   ],
   "exclude": ["docs/lessons.md"]
 }
