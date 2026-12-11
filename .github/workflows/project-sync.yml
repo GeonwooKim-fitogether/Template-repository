@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   sync:
-    # 창고(Template-repository)에서만 돈다. 이 파일은 저장소를 만들 때 함께 복사되는데,
+    # Template 저장소(Template-repository)에서만 돈다. 이 파일은 저장소를 만들 때 함께 복사되는데,
     # 사본은 위와 똑같은 저장소 목록을 똑같은 Project #1 에 넣으므로 할 일이 없고,
     # PROJECTS_TOKEN 도 없어 실행마다 실패만 남겼다(2026-12-01 기준 6개 저장소).
     # 사본에서는 잡을 건너뛰어 '건너뜀'으로 끝나게 한다.
