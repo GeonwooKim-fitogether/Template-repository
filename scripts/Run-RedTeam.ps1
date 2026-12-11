@@ -1,5 +1,5 @@
 # Run-RedTeam.ps1 - Wayfinder adversarial verification runner (CC red team + CC arbiter).
-# Rule: .claude/rules/adversarial-gates.md   Agents: .claude/agents/red-team.md, plan-arbiter.md
+# Rule: .claude/rules/ledger.md (Appendix C, review stages)   Agents: .claude/agents/red-team.md, plan-arbiter.md
 # Design version: NOT wired into the auto loop yet (Run-AutoLoop / Run-Planner wiring is a separate approval).
 # ASCII only on purpose (Windows PowerShell 5.1 safe). Prompts live in scripts/redteam/*.txt (UTF-8).
 #

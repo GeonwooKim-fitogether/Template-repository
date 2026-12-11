@@ -1,5 +1,5 @@
 {
-  "$comment": "보고 양식 견본: 시험별 현황 표. 쓰는 저장소는 이 파일을 .claude/report-formats/test-status.json 으로 복사하고, 사용자와 합의한 뒤 PR 로 넣는다. 규칙: .claude/rules/report-format.md 3절",
+  "$comment": "보고 양식 견본: 시험별 현황 표. 쓰는 저장소는 이 파일을 .claude/report-formats/test-status.json 으로 복사하고, 사용자와 합의한 뒤 PR 로 넣는다. 규칙: .claude/rules/ledger.md 부록 B 표 양식 줄",
   "name": "test-status",
   "title": "시험별 현황",
   "version": 1,

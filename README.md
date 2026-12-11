@@ -68,7 +68,7 @@ FITogether 팀의 **Claude Code 공용 자산 창고 + 새 프로젝트 템플�
 
 | 종류 | 이름 | 무엇을 해주나요 |
 |------|------|----------------|
-| 규칙 | `communication.md` | 채팅·문서를 압축된 기호 대신 한 번에 읽히는 문장으로 쓰게 하는 어투 규칙. 세션 시작 시 자동 로드 |
+| 규칙 | `ledger.md` | 업무 지침 원장. 판단·확인 · 보고 양식 · 문장 규칙 · 저장소·실행 · 개정 관리를 한 파일에 담음. 세션 시작 시 자동 로드 (아래 공용 규칙 표) |
 | 에이전트 | `doc-clarifier` | 안 읽히는 마크다운을 구조적·논리적·시각적으로 다시 써 주는 편집자. "이 문서 정리해 줘"로 호출 |
 | 에이전트 | `kimpm` | 필요할 때 불러쓰는 시니어 PM 파트너. 목표를 못 박고, 세 내장 능력 — "깊은 심의"(결정)·"깊은 설명"(다섯 사상가의 사고 렌즈)·"깊은 보고"(목적에 맞춘, 소제목만 훑어도 스토리가 서는 구조적·시각적 보고) — 으로 일하며, 팀 스킬을 지휘해 완결성 있는 결과를 냄. 글보다 표·도식·그래프, 그 분야 세계 상위 제품을 레퍼런스로 삼음. "KimPM 불러줘"로 호출 |
 | 에이전트 | `kimdesigner` | 필요할 때 불러쓰는 시니어 프로덕트 디자이너 파트너. CSS만 써 놓고 끝내지 않고, 화면을 실제로 렌더해 스크린샷을 눈으로 본 뒤 다섯 렌즈(레이아웃·간격, 타이포·위계, 색·대비, 상호작용·상태, 일관성)로 진단해 고치는 "시각 반복 루프"로 완성도를 냄. 초기 디자인은 `frontend-design`(디자인 방향)과 `superpower`(스펙·계획)를 함께 씀. 화면 글자는 단어·숫자만(설명 문장 0개 목표), 그 분야 세계 상위 제품을 레퍼런스로 삼음. "이 화면 디자인 봐줘 / 다듬어줘"로 호출 |
@@ -90,7 +90,7 @@ FITogether 팀의 **Claude Code 공용 자산 창고 + 새 프로젝트 템플�
 | [`/pr-gate`](.claude/commands/pr-gate.md) | **PR 크로스컷 게이트.** PR 하나를 시스템 관점 네 축으로 검토합니다 — 바꾼 것에 맞는 문서를 같이 갱신했나, 척추를 어기지 않나, 다른 파트가 쓰는 공유물을 건드리나, 만든 것이 화면에 실제로 연결되고 실환경에 적용됐나. 이 중 **기계로 판정 가능한 부분은 `pr-gate-check.yml`이 PR마다 자동으로** 돌고(아래 PR 자동 검사 참고), 판단이 필요한 잔여만 이 커맨드로 봅니다. |
 | [`/sysreport`](.claude/commands/sysreport.md) | **통합 현황판 + 결정 큐.** 파트별로 흩어진 팀 보고를 모아 시스템 전체 현황판 하나와 결정 큐 하나로 종합합니다. 중복 결정은 합치고, 파트끼리 충돌하는 결정은 최우선으로 올려 총괄이 볼 것을 두 개로 줄입니다. |
 | [`/merge-gate`](.claude/commands/merge-gate.md) | **머지 게이트.** 오래된 base에서 딴 브랜치를 최신화 없이 머지해 **남의 최신 작업이 조용히 되돌아가는 사고**를 막습니다. 최신화 확인, `/pr-gate` 재실행, 계약 충돌 교차 탐지, 되돌림 사전 시뮬레이션을 거친 뒤 머지 큐로 하나씩 직렬 머지합니다. |
-| [`/red-team`](.claude/commands/red-team.md) | **적대 검증 수동 호출.** PR 번호나 기획 문서를 받아 CC-레드팀으로 ① 기획 관문 또는 ② 개발 결과 관문 공격을 한 번 돌리고 공격 카드를 보여줍니다. 정본 규칙은 [`adversarial-gates.md`](.claude/rules/adversarial-gates.md)입니다. |
+| [`/red-team`](.claude/commands/red-team.md) | **적대 검증 수동 호출.** PR 번호나 기획 문서를 받아 CC-레드팀으로 ① 기획 관문 또는 ② 개발 결과 관문 공격을 한 번 돌리고 공격 카드를 보여줍니다. 정본 규칙은 원장 [`ledger.md`](.claude/rules/ledger.md) 부록 C 검토 단계 줄입니다. |
 
 > 커맨드도 스킬·규칙·에이전트와 똑같이 **이 repo의 `.claude/commands/` 에서만** 관리합니다. 동기화 봇(`.github/workflows/sync-skills.yml`)이 `.claude/commands/` 와 `.claude/workflows/` 도 함께 내려보내므로, 하위 프로젝트는 손댈 것이 없습니다.
 
@@ -147,39 +147,26 @@ PR이 열리거나 갱신될 때 자동으로 도는 검사들입니다. 사람�
 
 ## 📏 공용 규칙
 
-모든 프로젝트가 함께 지키는 규칙입니다. 세션 시작 시 자동으로 로드되므로, 아래 표의 규칙은 어느 저장소에서든 이미 적용돼 있습니다.
+모든 프로젝트가 함께 지키는 규칙입니다. 원장(`ledger.md`)은 세션 시작 시 항상 로드되고, 기술 파일 5개는 맨 위 `paths:` 범위의 파일을 다룰 때만 로드됩니다.
 
-> **가장 먼저 적용하는 규칙: [`proactive-partner.md`](.claude/rules/proactive-partner.md).** 모든 에이전트는 시키는 것만 하나씩 하지 않고, 건우님의 목표를 이해해 먼저 안을 내고, 함께 논의해 다듬은 뒤 확인받아 실행합니다. 아래 다른 규칙은 이 방식 위에서 적용합니다.
+> **항상 로드 = [`ledger.md`](.claude/rules/ledger.md) 하나.** 일하는 방식(판단·확인, 로드맵·보고 양식, 문장 규칙, 저장소·실행, 일 배분, 개정 관리)은 모두 이 원장에 있고, 다른 문서와 다르면 원장이 이깁니다.
 
 | 규칙 | 무엇을 정하나 |
 |---|---|
-| [`proactive-partner.md`](.claude/rules/proactive-partner.md) | **먼저 제안하는 직원 (최우선)** — 지시를 하나씩 처리하지 않고, 목표를 이해해 안 2~3개와 권고안을 먼저 내고, 함께 논의해 다듬은 뒤 확인받아 실행하며, 보고 끝에 다음 제안을 붙인다. 승인된 범위 안의 실무 선택은 바로 처리하고, 권한은 넓히지 않는다. 건우님 지시(2026-12-01)에서 나왔다. |
-| [`communication.md`](.claude/rules/communication.md) | **채팅·문서 어투** — 압축된 기호 나열 대신 완전한 문장으로, 결론을 먼저, 처음 보는 사람이 한 번에 이해하게 쓴다. 진행 상태를 부르는 세 단계 어휘(작업완료·검토대기·배포완료)와 완료 선언에 붙이는 노출 증명도 여기서 정한다. |
-| [`migration-naming.md`](.claude/rules/migration-naming.md) | **마이그레이션 파일명** — 데이터베이스 구조를 바꾸는 새 SQL 파일의 이름은 순번(`0090_...`)이 아니라 만든 시각(`YYYYMMDDHHMMSS_...`)으로 짓는다. 여러 세션이 병렬로 작업할 때 같은 번호를 집어 가는 충돌을 **git 이 잡지 못하기 때문**이다. |
-| [`db-write-permission.md`](.claude/rules/db-write-permission.md) | **데이터베이스 쓰기 승인** — 조회(`select`)는 확인 없이 실행하고, 데이터나 구조를 바꾸는 SQL 은 사용자가 그 쿼리를 보고 승인하기 전까지 실행하지 않는다. 부탁이 아니라 훅(`sql-write-guard.py`)이 실제로 막으며, 승인은 일회용 열쇠 파일로 표현된다. 커넥터는 이름이 아니라 끝말(`__execute_sql`·`__apply_migration`)로 알아본다 — 데스크톱 앱은 커넥터 이름이 UUID 다. 저장소가 `.claude/dev-db.json` 에 적은 개발 DB 는 세션에 위임돼 열쇠 없이 바뀌고, 적용 직후 짝 훅(`dev-verify-reminder.py`)이 세션이 끝까지 할 검증 목록을 넣는다. Supabase 에 연결된 저장소에 적용된다. |
-| [`environment-separation.md`](.claude/rules/environment-separation.md) | **환경 분리** — local·development·staging·production의 역할과 쓰기 권한을 나누고, 운영 변경은 마이그레이션·백업/복구 계획·사람 승인이 모두 있을 때만 실행한다. 운영 자격증명과 실제 데이터의 비운영 반출도 금지한다. |
-| [`upstream-first.md`](.claude/rules/upstream-first.md) | **공용 파일은 창고에서 고친다** — 고치기 전에 창고에 같은 경로의 파일이 있는지 확인하고, 있으면 그 저장소가 아니라 창고에서 고쳐 동기화로 내려보낸다. 아래에서 고치면 봇이 조용히 덮어쓰거나(동기화되는 파일) 저장소끼리 영구히 갈라진다(`.github/workflows/`). 이미 고쳐 버렸을 때의 역이식 절차도 여기서 정한다. |
-| [`stake-calibration.md`](.claude/rules/stake-calibration.md) | **판돈 규칙** — 엔진의 크기를 일의 크기에 맞춘다. 기본값은 요구를 만족하는 최저 티어(T0 직접 처리 ~ T3 스웜 검증)이고, 티어 상향은 명시 트리거(비가역·파급·목록형 검증·사용자의 "철저히")가 있을 때만이다. 쉬운 일에 무거운 엔진을 켜는 과잉을 막는 정본. |
-| [`escalation.md`](.claude/rules/escalation.md) | **에스컬레이션 규칙** — 언제 멈추고 언제 계속하나. 작은 결정은 기본값을 채택해 계속 진행하며 결정 큐에 1행만 남기고, 사람 관문 트리거(보안·라이브 DB·비가역 구조·범위 초과·비용·공개) 여섯에 해당하는 결정만 결정 카드 한 장으로 즉시 올린다. |
-| [`past-decisions.md`](.claude/rules/past-decisions.md) | **지난 결정 규칙** — 무언가를 그만 쓰기로 정했으면 파일을 치우는 것으로 끝내지 않는다. 그것을 다시 만들어 내는 도구와 그것이 돌아올 자리를 저장소의 폐기 목록(`.claude/retired.json`)에 적고, 훅(`retired-guard.py`)이 그 둘을 실제로 차단한다. 착수 전에 결정 로그를 **파일 이름이 아니라 주제로** 한 번 검색하는 절차도 여기서 정한다. |
-| [`branch-pr-naming.md`](.claude/rules/branch-pr-naming.md) | **브랜치·PR 규칙 — 세션 하나 = 브랜치 하나 = PR 하나.** 브랜치는 `<종류>/<영문-슬러그>`, PR 제목은 `<종류>: <한 문장>` 이고 요지가 앞 40자 안에 들어간다. 세션은 시작할 때 이름과 제목을 함께 제안해 승인받고, 그 브랜치 하나에서만 일하며, 만든 직후 Draft PR 을 연다. 한 요청을 여러 PR 로 쪼개지 않고 머지된 브랜치를 다시 쓰지 않는다. 글로만 있던 v1 이 지켜지지 않은 실측(창고 브랜치 50개 중 머지된 채 남은 것 24개, 한 브랜치에서 PR 7개)에서 v2 가 나왔고, 훅(`branch-guard.py`)이 실제로 차단한다. |
-| [`lessons-backport.md`](.claude/rules/lessons-backport.md) | **교훈 백포트** — 작업 중 발견한 체계의 어색함을 그 저장소의 `docs/lessons.md`에 3줄로 기록하고, 수확 워크플로(`backport-harvest.js`)가 걷어 4분류 초안을 만들며, 사람의 승인을 거친 것만 창고에 반영한다. 사례 1건으로는 규칙을 만들지 않는다(N건 누적 후 격상). |
-| [`parallel-work.md`](.claude/rules/parallel-work.md) | **병렬 진행** — 기계가 일하는 시간(시험 · 빌드 · 내려받기)에 다음 단계를 준비한다. 오래 도는 일은 시작 전에 조건 · 재료 · 알려진 함정 대비 · 사람 손을 다 정하고, 시작한 뒤에는 사람 확인 없이 끝까지 돌게 하며, 사람 손이 필요한 일은 기계 시간과 겹치게 둔다. 셀 시험이 12시 예정에서 17시로 밀린 사고(2026-11-02)에서 나왔다. |
-| [`essence-first.md`](.claude/rules/essence-first.md) | **본질 우선** — 기획·화면·코드 전에 규칙을 식 한 줄로 쓰고 실제 같은 숫자로 끝까지 계산해 확인받는다. 값의 주인은 하나, 상위는 하위를 합치고 자기 것만 붙인다. 사용자가 "이게 뭐지?"라고 물으면 문구가 아니라 규칙을 의심한다. FitOps 표준원가 Loss율 화면이 네 번 반려된 사고(2026-11-11)에서 나왔다. |
-| [`state-before-action.md`](.claude/rules/state-before-action.md) | **상태 먼저** — 머지·PR·배포·발송 전에 지금 상태를 조회한다. 이미 된 일은 다시 하지 않고, 배포 PR 은 하나를 이어 쓰며, 기다릴 때는 무엇을 언제까지 기다리는지 먼저 말한다. 하위 세션에 넘길 때 열린 PR·머지하는 사람·보고할 곳을 싣는다. FitOps 재고 이동 배포 중 중복 머지 시도와 중복 배포 PR 계획(2026-11-11)에서 나왔다. |
-| [`fitogether-ui-standard.md`](.claude/rules/fitogether-ui-standard.md) | **사내 공통 화면 기준 v1** — Fitogether 사내 웹앱(Fitstack·FitOps·FitDeal, 앞으로 만들 앱 포함)은 같은 값으로 그린다. 서체는 Pretendard, 누르는 것과 고른 것은 잉크 `#0a1316`, 링크와 작은 표식은 진한 청록 `#12747e`, 상태는 일곱 톤의 채운 배지, 모서리 4px, 카드 그림자 없음. 개인용 작업에는 강요하지 않는다. 2026-11-06 사용자가 그림을 보며 확정했고, 앱별 정본 위치와 이 기준을 지키게 하는 색 리터럴 톱니 검사도 여기서 정한다. |
-| [`report-format.md`](.claude/rules/report-format.md) | **보고 양식** · 보고는 사용자와 합의한 양식(표 틀)과 합의한 말로만 쓴다. 대상 하나에 표 하나, 칸 하나에 값 하나, 칸에는 핵심어와 숫자만, 순서는 목적 · 목표 · 조건 · 절차 · 기준 · 결과 · 이슈 · 다음, 합의와 진행은 따로 표시하는 등 원칙 14개를 정한다. 저장소의 용어표(`.claude/terms.json`)와 양식 파일(`.claude/report-formats/`)을 훅(`terms-guard.py` · `report-format-guard.py`)이 대조해 금지어와 양식 밖의 표를 실제로 막고, 양식은 합의해야 생기고 합의해야 바뀐다(버전 · PR). 견본은 `templates/report-formats/`. 레일 QC 보고서에서 같은 지적이 하루에 여러 번 반복되고 장비 운전이 0회였던 일(2026-11-13)에서 나왔다. |
-| [`adversarial-gates.md`](.claude/rules/adversarial-gates.md) | **적대 검증 관문** — 기획(6→7)·개발 결과(검증 pass→10)·보고(12→13) 세 곳에 작성자와 독립된 공격 관문을 두고, 통과해야만 다음 단계로 간다. 공격은 기준서 대비로만 판정하고 재현 조건·기준 조항 없는 지적은 결함이 아니다. G1 기준서 선행 · G2 탑다운 잠금 · G3 WIP 한도 · G4 완료 정의 · G5 라인 정지 · G6 자유의 경계. 설계 요약과 흐름도는 [`docs/adversarial-verification.md`](docs/adversarial-verification.md). |
-| [`autonomy-tiers.md`](.claude/rules/autonomy-tiers.md) | **자율 병합 등급** — PR 은 항상 세션이 열고, 병합은 변경 등급으로 가른다. 하(문서·설정·시험)는 검사 통과 시 바로 병합, 중(일반 기능·버그 수정)은 리드 검토 후 병합, 상(DB 구조·실환경 쓰기·운영 배포·인증·권한·시크릿·돈·안전장치)은 Draft 로 두고 사람이 결정한다. 문제가 되면 되돌림 PR 로 바로 원복한다. 등급별 적대 검증 관문 강도(G6)도 여기서 정한다. project-A 에서 역이식. |
-| [`escalation-criteria.md`](.claude/rules/escalation-criteria.md) | **에스컬레이션 기준** — 자율 병합 등급을 쓰는 저장소의 자율 루프가 언제 멈추고 사람을 부르는지 표 하나로 정한다. 하·중 변경과 되돌릴 수 있는 원복은 자율, DB 구조·실환경 쓰기·운영 배포·권한·설정·훅·규칙·시크릿·돈·외부 메시지·삭제·같은 검사 2회 실패·애매한 범위·가드 차단은 멈추고 보고한다. 보고는 작업 이슈 댓글 세 문장, 나쁜 소식은 즉시. project-A 에서 역이식. |
+| [`ledger.md`](.claude/rules/ledger.md) | **업무 지침 원장 (항상 로드)** — 일하는 원칙 · 판단·확인(보호 목록 5종 · 확인 카드) · 로드맵 작성법 · 진행상황 보고 · 이슈 보고와 해결책 보고 · 문장 규칙 · 저장소·실행 · 일 배분과 사용량 · 규칙이 바뀔 때 · 개정 관리 · rules 폴더 관리 · 규칙 대장, 그리고 흡수한 옛 규칙의 세부를 부록 A~F에 둔다. 금지어는 용어표 `.claude/terms.json`. 고칠 때는 이 파일 하나를 Draft PR 로 고치고 병합은 건우님이 한다. |
+| [`migration-naming.md`](.claude/rules/migration-naming.md) | **마이그레이션 파일명** — 데이터베이스 구조를 바꾸는 새 SQL 파일의 이름은 순번(`0090_...`)이 아니라 만든 시각(`YYYYMMDDHHMMSS_...`)으로 짓는다. 여러 세션이 병렬로 작업할 때 같은 번호를 집어 가는 충돌을 **git 이 잡지 못하기 때문**이다. **paths:** `**/migrations/**` |
+| [`db-write-permission.md`](.claude/rules/db-write-permission.md) | **데이터베이스 쓰기 승인** — 조회(`select`)는 확인 없이 실행하고, 데이터나 구조를 바꾸는 SQL 은 사용자가 그 쿼리를 보고 승인하기 전까지 실행하지 않는다. 부탁이 아니라 훅(`sql-write-guard.py`)이 실제로 막으며, 승인은 일회용 열쇠 파일로 표현된다. 커넥터는 이름이 아니라 끝말(`__execute_sql`·`__apply_migration`)로 알아본다 — 데스크톱 앱은 커넥터 이름이 UUID 다. 저장소가 `.claude/dev-db.json` 에 적은 개발 DB 는 세션에 위임돼 열쇠 없이 바뀌고, 적용 직후 짝 훅(`dev-verify-reminder.py`)이 세션이 끝까지 할 검증 목록을 넣는다. Supabase 에 연결된 저장소에 적용된다. **paths:** `supabase/**` · `**/*.sql` · `selfhost/**` · `prisma/**` · `.mcp.json` · `.claude/dev-db.json` · DB 훅 · `.github/workflows/db-*.yml` |
+| [`environment-separation.md`](.claude/rules/environment-separation.md) | **환경 분리** — local·development·staging·production의 역할과 쓰기 권한을 나누고, 운영 변경은 마이그레이션·백업/복구 계획·사람 승인이 모두 있을 때만 실행한다. 운영 자격증명과 실제 데이터의 비운영 반출도 금지한다. **paths:** `.env*` · `**/environment-map.md` · `docker-compose*.yml` · `templates/webapp-environment/**` · `supabase/**` · `**/*.sql` |
+| [`past-decisions.md`](.claude/rules/past-decisions.md) | **지난 결정 규칙** — 무언가를 그만 쓰기로 정했으면 파일을 치우는 것으로 끝내지 않는다. 그것을 다시 만들어 내는 도구와 그것이 돌아올 자리를 저장소의 폐기 목록(`.claude/retired.json`)에 적고, 훅(`retired-guard.py`)이 그 둘을 실제로 차단한다. 착수 전에 결정 로그를 **파일 이름이 아니라 주제로** 한 번 검색하는 절차도 여기서 정한다. **paths:** `.claude/retired.json` · `.claude/hooks/retired-guard*.py` · `archive/**` |
+| [`fitogether-ui-standard.md`](.claude/rules/fitogether-ui-standard.md) | **사내 공통 화면 기준 v1** — Fitogether 사내 웹앱(Fitstack·FitOps·FitDeal, 앞으로 만들 앱 포함)은 같은 값으로 그린다. 서체는 Pretendard, 누르는 것과 고른 것은 잉크 `#0a1316`, 링크와 작은 표식은 진한 청록 `#12747e`, 상태는 일곱 톤의 채운 배지, 모서리 4px, 카드 그림자 없음. 개인용 작업에는 강요하지 않는다. 2026-11-06 사용자가 그림을 보며 확정했고, 앱별 정본 위치와 이 기준을 지키게 하는 색 리터럴 톱니 검사도 여기서 정한다. **paths:** `**/*.{tsx,jsx,css,scss}` · `**/statusTone.ts` · `**/design-tokens.md` · `**/globals.css` · `**/status-badge.tsx` |
 
 ### 규칙 추가 / 수정 (관리자용)
 
 규칙도 스킬과 똑같이 **이 repo의 `.claude/rules/` 에서만** 관리합니다.
 
 - **수정/추가**: `.claude/rules/<규칙>.md` 를 고치거나 새로 만들고 커밋. 새로 만들었으면 **위 표에 한 행을 함께 추가**합니다(표에 없는 규칙은 아무도 이 규칙이 있다는 것을 모릅니다 — 이 배선은 `asset-graph.yml` 검사가 자동으로 잡습니다).
-- 파일 하나가 한 주제를 담습니다(예: `communication.md` = 채팅·문서 어투 규칙).
-- **규칙은 2층입니다.** `.claude/rules/` 바로 아래의 코어는 규범만 담아 짧게 유지하고(세션 시작 시 매번 자동 로드되어 모든 세션이 그 길이만큼 컨텍스트 비용을 내므로), 규칙이 태어난 사고와 상세 논증은 `.claude/rules/reference/`의 부록으로 내립니다(자동 로드되지 않고, 코어가 링크합니다). 새 규칙을 쓸 때도 이 층을 지킵니다.
+- 기술 파일 하나가 한 주제를 담습니다(예: `migration-naming.md` = 마이그레이션 파일명).
+- **규칙은 원장 1 + paths 기술 파일 5(상한 6)입니다.** 원장(`ledger.md`)만 세션 시작 시 항상 로드되고, 기술 파일은 맨 위 `paths:` 범위의 파일을 다룰 때만 로드됩니다. 기술 파일을 만들거나 지울 때는 원장 11장(rules 폴더 관리)을 따르고 원장 개정 이력에 한 줄을 함께 남깁니다. `.claude/rules/reference/` 에는 CI 필수 파일인 환경 분리 실행서만 남아 있습니다(후속 PR 에서 정리).
 - 위 동기화 봇이 `.claude/rules/` 도 함께 내려 주므로, 하위 프로젝트는 손댈 것이 없습니다.
 - 규칙 파일은 세션 시작 시 자동 로드되므로, `CLAUDE.md`에 `@`로 불러오는 줄을 넣지 않아도 됩니다.
 

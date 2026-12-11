@@ -1,8 +1,20 @@
+---
+paths:
+  - "supabase/**"
+  - "**/*.sql"
+  - "selfhost/**"
+  - "prisma/**"
+  - ".mcp.json"
+  - ".claude/dev-db.json"
+  - ".claude/hooks/sql-write-guard*.py"
+  - ".claude/hooks/dev-verify-reminder*.py"
+  - ".github/workflows/db-*.yml"
+---
 # 데이터베이스 쓰기 규칙 — 조회는 그냥 하고, 쓰기는 사람이 연 뒤에만 한다
 
-> 한 줄 요지: **조회(select)는 확인 창 없이 바로 실행한다. 데이터나 구조를 바꾸는 것은 사용자가 그 SQL을 보고 승인하기 전까지 실행할 수 없다.** 쓰기 차단은 부탁이 아니라 훅으로 강제되며, 승인은 사용자가 열어 주는 일회용 열쇠 파일로 표현된다. **어느 통로를 쓰는지는 저장소마다 다르므로**(관리형 Supabase 커넥터냐, 자체 호스팅 스크립트냐) 그 저장소의 `CLAUDE.md`와 마이그레이션 절차 문서가 통로의 정본이고, 이 규칙은 **통로가 무엇이든 관문이 서게 하는 부분**을 정한다.
+> 한 줄 요지: **조회(select)는 확인 창 없이 바로 실행한다. 데이터나 구조를 바꾸는 것은 사용자가 그 SQL을 보고 승인하기 전까지 실행할 수 없다.** 쓰기 차단은 부탁이 아니라 훅으로 강제되며, 승인은 사용자가 열어 주는 일회용 열쇠 파일로 표현된다. **어느 통로를 쓰는지는 저장소마다 다르므로**(관리형 Supabase 커넥터냐, 자체 호스팅 스크립트냐) 그 저장소의 `CLAUDE.md`와 마이그레이션 절차 문서가 통로의 정본이고, 이 규칙은 **통로가 무엇이든 승인 단계가 서게 하는 부분**을 정한다.
 
-여기서 "쓰기"란 데이터를 넣거나(`insert`) 고치거나(`update`) 지우거나(`delete`), 표와 제약을 바꾸는(`alter`·`drop`·`create`) SQL 전부를 말한다. Supabase의 `execute_sql`은 조회와 쓰기가 한 도구에 섞여 있는데 Claude Code의 권한 규칙은 도구 단위로만 열고 닫을 수 있으므로, 이 규칙과 훅이 그 틈을 메운다 — 쿼리문을 읽어 조회는 자동 승인하고 쓰기는 차단한다. 이 장치의 모양을 정한 실측 세 가지와 실제 사고 기록은 [부록](./reference/db-write-permission-history.md)에 있다.
+여기서 "쓰기"란 데이터를 넣거나(`insert`) 고치거나(`update`) 지우거나(`delete`), 표와 제약을 바꾸는(`alter`·`drop`·`create`) SQL 전부를 말한다. Supabase의 `execute_sql`은 조회와 쓰기가 한 도구에 섞여 있는데 Claude Code의 권한 규칙은 도구 단위로만 열고 닫을 수 있으므로, 이 규칙과 훅이 그 틈을 메운다 — 쿼리문을 읽어 조회는 자동 승인하고 쓰기는 차단한다.
 
 ## 역할 분담 — 저장소가 어느 환경에 있느냐로 갈린다
 
@@ -19,15 +31,15 @@
 
 ## 장치가 어떻게 동작하나
 
-`.claude/hooks/sql-write-guard.py`가 네 곳을 지켜본다 — 커넥터의 `execute_sql`·`apply_migration`, **셸(`Bash`)**, 그리고 **GitHub Actions 실행 도구**(`mcp__github__actions_run_trigger`). 뒤의 둘을 함께 보는 이유는 통로가 옮겨가도 관문이 따라가게 하기 위해서다(2026-09-08 에 한 저장소에서 실제로 관문만 옛 통로에 남아 있던 것이 확인됐다). 호출 직전마다 순서대로 판단한다.
+`.claude/hooks/sql-write-guard.py`가 네 곳을 지켜본다 — 커넥터의 `execute_sql`·`apply_migration`, **셸(`Bash`)**, 그리고 **GitHub Actions 실행 도구**(`mcp__github__actions_run_trigger`). 뒤의 둘을 함께 보는 이유는 통로가 옮겨가도 승인 단계가 따라가게 하기 위해서다(2026-09-08 에 한 저장소에서 실제로 승인 단계만 옛 통로에 남아 있던 것이 확인됐다). 호출 직전마다 순서대로 판단한다.
 
-**커넥터는 서버 이름이 아니라 도구 이름의 끝말로 알아본다.** 같은 Supabase 커넥터가 환경마다 다른 이름으로 붙는다 — claude.ai/code 는 `mcp__Supabase__execute_sql`, CLI 는 `mcp__claude_ai_Supabase__execute_sql`, Claude 데스크톱 앱은 `mcp__<UUID>__execute_sql` 이다. 이름 전체로 걸어 두던 동안 데스크톱 앱에서는 이 훅이 한 번도 불리지 않았다(2026-11-19 실측, [부록](./reference/db-write-permission-history.md)). 그래서 설정의 matcher 는 `mcp__.+__(execute_sql|apply_migration)` 이고, 훅도 끝말(`__execute_sql`·`__apply_migration`)로 가린다. 읽기 전용 서버(`supabase-readonly`)만 뺀다.
+**커넥터는 서버 이름이 아니라 도구 이름의 끝말로 알아본다.** 같은 Supabase 커넥터가 환경마다 다른 이름으로 붙는다 — claude.ai/code 는 `mcp__Supabase__execute_sql`, CLI 는 `mcp__claude_ai_Supabase__execute_sql`, Claude 데스크톱 앱은 `mcp__<UUID>__execute_sql` 이다. 이름 전체로 걸어 두던 동안 데스크톱 앱에서는 이 훅이 한 번도 불리지 않았다(2026-11-19 실측). 그래서 설정의 matcher 는 `mcp__.+__(execute_sql|apply_migration)` 이고, 훅도 끝말(`__execute_sql`·`__apply_migration`)로 가린다. 읽기 전용 서버(`supabase-readonly`)만 뺀다.
 
 0. **셸 명령이라면, 라이브 데이터베이스를 바꾸는 스크립트를 실행하는가?** 명령의 첫 자리(감싸개 `sh`·`sudo`·`python3` 등을 벗긴 뒤)가 적용·복원 스크립트일 때만 쓰기로 본다 — 인터프리터를 함께 벗기는 이유는 `python3 selfhost/ssm-sql.py …` 처럼 부르면 첫 자리가 인터프리터라, 목록에 이름을 등재해도 걸리지 않기 때문이다(2026-09-09 실측). 그러면 아래 2·3과 같은 순서를 적용하고, **그 밖의 모든 셸 명령에는 아무 판정도 내지 않는다.** 파일을 읽는 명령(`cat`·`grep`)과 조회 스크립트는 걸리지 않는다 — 셸은 세션이 거의 모든 일을 하는 통로여서, 애매한 것까지 막으면 관계없는 작업이 멈추고 결국 사람이 훅을 꺼 버린다.
 
 0-2. **워크플로 실행 요청이라면, 라이브 데이터베이스를 바꾸는 워크플로를 새로 돌리는가?** 원격 세션(claude.ai/code)에는 클라우드 접속 자격이 없어 적용 스크립트를 직접 실행할 수 없으므로, 적용을 저장소의 자동 작업(GitHub Actions 워크플로)으로 옮기고 세션이 그것을 부르게 된다. 그 순간 셸 감시면은 아무것도 보지 못한다 — 세션이 실행하는 명령이 없기 때문이다. 그래서 **부르는 행위 자체**를 쓰기로 보고, 훅의 목록(`LIVE_DB_WRITE_WORKFLOWS`)에 등재된 워크플로 파일을 `run_workflow`로 부를 때만 아래 2·3과 같은 순서를 적용한다. 빌드·검사·배포 워크플로를 부르는 요청에는 아무 판정도 내지 않는다.
 1. **읽기만 하는 쿼리인가?** 모든 문장이 조회로 시작하고 데이터를 바꾸는 단어가 없으면 명시적 `allow` — 확인 창 없이 실행된다. 문자열과 주석은 먼저 지우므로 `where action = 'delete'` 같은 조회는 걸리지 않는다.
-2. **마이그레이션 적용이라면, 그 파일이 origin에 push됐는가?** `supabase/migrations/<name>.sql`이 커밋되고 원격에서 닿아야 한다. 아니면 열쇠와 무관하게 차단한다 — push는 다른 세션이 내 변경을 읽을 수 있게 만드는 유일한 통로라, 사용자 승인이 이를 대신할 수 없다(실제 되돌림 사고가 부록에 있다). 단, git이 없어 잴 수 없는 환경에서는 막지 않고 그 사실을 판정 이유에 남긴다.
+2. **마이그레이션 적용이라면, 그 파일이 origin에 push됐는가?** `supabase/migrations/<name>.sql`이 커밋되고 원격에서 닿아야 한다. 아니면 열쇠와 무관하게 차단한다 — push는 다른 세션이 내 변경을 읽을 수 있게 만드는 유일한 통로라, 사용자 승인이 이를 대신할 수 없다(2026-08-18 두 세션이 같은 함수를 고쳐 앞 수정이 되돌아간 사고). 단, git이 없어 잴 수 없는 환경에서는 막지 않고 그 사실을 판정 이유에 남긴다.
 3. **열쇠가 있는가?** `.claude/sql-write-unlock` 파일이 있으면 이번 한 번만 `allow`를 내고 그 파일을 즉시 지운다. 일회용이다.
 4. **열쇠도 없으면 차단한다.** 판단이 애매하면 통과가 아니라 차단으로 간다.
 
@@ -63,12 +75,12 @@
 - **버튼을 사람이 직접 누르는 것은 훅이 보지 못한다.** 훅은 이 세션이 부르는 요청만 본다. 사람이 브라우저에서 워크플로를 실행하는 것은 그 사람의 판단이며, 그 자체가 승인이다.
 - **훅이 아예 실리지 않는 세션이 있다** — 여러 저장소를 한 작업 폴더에 함께 여는 세션에서 훅이 발동하지 않는 것이 실측됐다(2026-08-17). 그런 세션에서는 세 단계를 Claude가 스스로 지킨다.
 - **바꾼 훅 설정은 진행 중인 세션에서 발동하지 않는다.** 데스크톱 앱의 워크트리 세션에서 작업 폴더의 설정에 시험용 훅을 더했더니 그 세션에서는 끝내 불리지 않았다(2026-11-19 실측). 그리고 워크트리 세션은 훅 스크립트를 작업 폴더가 아니라 **원래 저장소 폴더**의 것으로 돌린다(열쇠도 그 폴더에서 찾는다, 2026-10-16 실측). 그래서 바뀐 훅과 `dev-db.json` 은 원래 저장소 폴더가 main 을 따라잡은 뒤 **새로 연 세션부터** 돈다. 발동 확인도 새 세션에서 한다.
-- **적용 뒤 검증 훅은 알려 줄 뿐 막지 않는다.** 세션이 목록을 건너뛰는 것까지 막지는 못한다. 검증 없이 라이브로 넘어가는 길은 저장소의 라이브 적용 관문(예: Fitstack 의 `dev-verified` 라벨 대조)이 따로 막는다.
+- **적용 뒤 검증 훅은 알려 줄 뿐 막지 않는다.** 세션이 목록을 건너뛰는 것까지 막지는 못한다. 검증 없이 라이브로 넘어가는 길은 저장소의 라이브 적용 검토 단계(예: Fitstack 의 `dev-verified` 라벨 대조)가 따로 막는다.
 - 함수를 바꾸는 마이그레이션은 훅만으로 되돌림을 못 막으므로 **파일 안에 지문 잠금 블록**(적용 직전 라이브 함수 본문 지문을 대조해 다르면 중단하는 블록)을 함께 넣는다. 서식과 절차는 각 저장소의 마이그레이션 절차 문서가 정한다(예: Hardware-Team-System의 `docs/2-build/migration-procedure.md` §7-2).
 
 ## 적용 범위
 
 - Supabase 데이터베이스에 연결된 저장소에 적용된다.
-- 단일 원본은 창고(Template-repository)의 `.claude/rules/db-write-permission.md`이며, 강제 장치는 `.claude/hooks/sql-write-guard.py`와 `.claude/settings.json`의 `PreToolUse` 설정, 적용 뒤 검증 장치는 `.claude/hooks/dev-verify-reminder.py`와 `PostToolUse` 설정이다. **함께 있어야 강제력이 있다** — 함께 움직여야 하는 묶음은 `.claude/workflows/asset-graph.json`에 번들로 선언돼 있다.
+- 원본은 Template 저장소의 `.claude/rules/db-write-permission.md`이며, 강제 장치는 `.claude/hooks/sql-write-guard.py`와 `.claude/settings.json`의 `PreToolUse` 설정, 적용 뒤 검증 장치는 `.claude/hooks/dev-verify-reminder.py`와 `PostToolUse` 설정이다. **함께 있어야 강제력이 있다** — 함께 움직여야 하는 묶음은 `.claude/workflows/asset-graph.json`에 번들로 선언돼 있다.
 - `.mcp.json`과 `.claude/dev-db.json`은 프로젝트 식별자가 저장소마다 달라 동기화 대상이 아니다 — 저장소마다 하나씩 만든다.
 - 훅의 판단 시험: `python3 .claude/hooks/sql-write-guard.test.py` · `python3 .claude/hooks/dev-verify-reminder.test.py`.

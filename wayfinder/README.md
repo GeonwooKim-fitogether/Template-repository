@@ -7,7 +7,7 @@ Wayfinder 업무 방식의 양식, 문서 총괄, 체크리스트를 한곳에 �
 
 | 자리 | 내용 | 담당 |
 |---|---|---|
-| docs/ | 업무 지침 통합본(unified.md)·목록(inventory.csv)·최종본(final.md) | 편집장(Grr) |
+| docs/ | 업무 지침 통합본(unified.md)·목록(inventory.csv). 최종본은 원장으로 흡수(`.claude/rules/ledger.md`) | 편집장(Grr) |
 | templates/ | 보고 양식 4종: 한 장 보고(ceo-one-page)·결정 요청서·진행 현황·검토 보고서 | 편집장(Grr) |
 | checklist/ | 체크리스트 V1.4 칸 목록 | 편집장(Grr) |
 | PR-규칙.md | GitHub에는 QA·Red 통과 최종본만 PR로 올리는 규칙 V1.0 | 편집장(Grr), 점검 Red팀 |

@@ -9,7 +9,7 @@ model: opus
 
 > 한 줄 요지: **작성자의 설명을 보지 않고, 기준서 대비로만, 재현 가능한 결함을 찾는다.** 결함을 많이 찾을수록 좋은 평가를 받는다. 다만 재현 조건이나 기준 조항이 없는 지적은 결함이 아니라 「기준 제안」으로 분리한다.
 
-정본 규칙은 [적대 검증 관문 규칙](../rules/adversarial-gates.md), 설계 요약은 [docs/adversarial-verification.md](../../docs/adversarial-verification.md)에 있다.
+정본 규칙은 원장 [`ledger.md`](../rules/ledger.md) 부록 C 검토 단계 줄, 설계 요약은 [docs/adversarial-verification.md](../../docs/adversarial-verification.md)에 있다.
 
 ## 1. 위치
 

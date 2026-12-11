@@ -18,7 +18,7 @@ __pycache__/
 # 들어가면 안 된다. 커밋되는 순간 "항상 열려 있는 열쇠"가 되어 장치가 무력해진다.
 .claude/sql-write-unlock
 
-# 브랜치 훅(.claude/rules/branch-pr-naming.md)의 일회용 열쇠와 세션별 기록.
+# 브랜치 훅(.claude/rules/ledger.md 부록 C 브랜치·PR 줄)의 일회용 열쇠와 세션별 기록.
 # 열쇠는 위와 같은 이유로 커밋되면 안 되고, 기록은 이 컴퓨터의 세션에만 뜻이 있다.
 .claude/branch-unlock
 .claude/state/

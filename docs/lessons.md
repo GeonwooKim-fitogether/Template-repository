@@ -1,7 +1,7 @@
 # Lessons — Template-repository (창고)
 
 > 작업 중 발견한 체계(규칙·스킬·게이트·절차)의 어색함을 3줄로 기록한다.
-> 규약은 [`.claude/rules/lessons-backport.md`](../.claude/rules/lessons-backport.md).
+> 규약은 원장 [`.claude/rules/ledger.md`](../.claude/rules/ledger.md) 부록 E(교훈 · 수확 줄).
 > 기록은 차단기가 아니다 — 적고 계속 진행한다. 창고 반영은 수확 → 4분류 → 사람 승인 뒤에만.
 
 ## 누적

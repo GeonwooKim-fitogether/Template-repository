@@ -5,7 +5,7 @@ argument-hint: <PR 번호 | planning 문서 경로> [plan|dev]
 
 # /red-team — 적대 검증 수동 호출
 
-> 한 줄 요지: 자동 루프 연결 전이나 다시 확인할 때 **사람이 직접 관문 공격을 한 번 돌린다.** 정본은 [적대 검증 관문 규칙](../rules/adversarial-gates.md)이다.
+> 한 줄 요지: 자동 루프 연결 전이나 다시 확인할 때 **사람이 직접 관문 공격을 한 번 돌린다.** 정본은 원장 [`ledger.md`](../rules/ledger.md) 부록 C 검토 단계 줄이다.
 
 ## 1. 인자 판정
 
