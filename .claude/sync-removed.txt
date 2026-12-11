@@ -1,0 +1,44 @@
+# Template 저장소에서 지운 공용 파일 목록 (동기화 봇 sync-skills.yml 의 「지운 파일 정리」 단계가 읽는다)
+#
+# 형식: 한 줄에 「지문 두 칸 공백 경로」. # 으로 시작하는 줄과 빈 줄은 건너뛴다.
+#   <SHA-256 64자리>  <저장소 뿌리 기준 경로>
+# - 지문: 그 파일의 Template 마지막 버전 내용에서 줄바꿈 CR 을 지워(LF 통일) 낸 SHA-256 전체 64자리.
+#   구하는 법: git show <삭제 직전 커밋>:<경로> | tr -d '\r' | sha256sum
+# - 경로: .claude/ 아래만 적는다. 봇은 .claude/ 밖 경로, .. 이 든 경로, 공백이 든 경로를 무시한다.
+#
+# 봇의 처리 (하위 저장소에서만. Template 저장소 자신에서는 건너뜀)
+# - 하위 저장소에 그 경로가 있고 지문이 같으면 → git rm (동기화 PR 에 삭제로 들어감)
+# - 지문이 다르면 → 지우지 않고 PR 본문에 「손댄 흔적 있어 남김: 경로」
+# - Template 저장소에 같은 경로가 다시 생겼으면 → 지우지 않음
+# - 이 목록에 없는 하위 저장소 파일 → 절대 건드리지 않음
+#
+# 언제 더하나: Template 저장소에서 .claude/ 아래 공용 파일을 지우거나 옮기는 PR 에 이 파일 한 줄을 함께 넣는다
+# (원장 11장 「파일을 만들거나 지울 때는 원장 개정 이력에 한 줄」과 같은 순간).
+
+# PR #123 (2026-12-11 병합) 에서 원장으로 흡수하고 지운 옛 규칙 14개 · 삭제 직전 커밋 de8ebd7^
+a1993252eaecc02af60c9b23683d89e0ca5762865e961d2c3c06ff2b31c327af  .claude/rules/adversarial-gates.md
+af2971513966fefe1c75099c02419cbbb4ab4185157e5f76d844a59086109109  .claude/rules/autonomy-tiers.md
+51211d7cb229af881a64a5eb969c6c42fc573ff0064cca56c757b14d5f161cad  .claude/rules/branch-pr-naming.md
+0400038384f290c349a8b45240b042550c72665a9db27c7d24171eb8d7db2452  .claude/rules/communication.md
+524cf0b6bdc71dbcc8052d385767a275449cad506082556ca58984eced5319c5  .claude/rules/escalation-criteria.md
+7e5616b9da98a7b5a98c42f262b4cd74b68875e47481c4ecb22168c7b5cb2115  .claude/rules/escalation.md
+45b0f4d28fd77b1a70e4a49013b4c35bcfd635c76e949ea106f6ed7efdd3dcd1  .claude/rules/essence-first.md
+22fee00146d5f56094cdc091cd49d46db204beaa3bd5d169c201f852010cc1b5  .claude/rules/lessons-backport.md
+51b7cd0f1465d6eb4640e1261173cc8e02069f966102ee19ecb2c0e45e0f1866  .claude/rules/parallel-work.md
+a2ad8e37a24215bb030f12e10a77d3bc079aa04d8f5c73bf43a8edcd43cdcdde  .claude/rules/proactive-partner.md
+51228faefa4e17b2e50f14af84c57f86ce9571caa58b5d4b7e76c2c8ccaae796  .claude/rules/report-format.md
+bc87153624caf6a7e98988f08f411bb04b692588427099380512718e56b2f286  .claude/rules/stake-calibration.md
+7e58f1af2b2f7b7079459208ccb67afdf1cd7f36060b08f539ebb1cd8930fb2e  .claude/rules/state-before-action.md
+89e8e5ee95ec9a45c10d1e49f6e12c593d2c3deff9873e7d50ffb82f173f7f2a  .claude/rules/upstream-first.md
+
+# 같은 커밋 de8ebd7 에서 함께 지운 옛 규칙 변경 기록 7개 (.claude/rules/reference/) · 삭제 직전 커밋 de8ebd7^
+3eaed769322e4077048c40335cd5f8590c565ac3110a77373ddc1d2ab942a277  .claude/rules/reference/db-write-permission-history.md
+4e35247de8c2fbc8b79d6830101c780a24bf70524049d72e9c92c4e73547bd48  .claude/rules/reference/fitogether-ui-standard-history.md
+4521ec00d259e46985e8203ef5c3a286b54ee290492062e3bbddf3c1affe1cd0  .claude/rules/reference/migration-naming-history.md
+4ff0fbc7a81b476d24646780e5d7f4a77d48257f664f2fb73bf2ad8297458e0a  .claude/rules/reference/parallel-work-history.md
+6da0e3541fe64a6167cee6e6a8aafa01786f4fd759054dbf5ff9c0a89620972b  .claude/rules/reference/past-decisions-history.md
+b12951539977f7f276fc2e571ccb7272b22d1ee442e089d6c021962154979076  .claude/rules/reference/report-format-history.md
+a9cc4d89e274ec5516432520f0cdcca2e29f336bd0c8956260893d68e3ee602d  .claude/rules/reference/upstream-first-history.md
+
+# 원장 v1.5 에서 docs/environment-separation-runbook.md 로 옮긴 환경 분리 실행서 · 옮기기 직전 커밋 c79c4e7
+8008d32236caa28fe2a69cab6eec6026252e1e3ba689ce9ba7be871bf4dafee8  .claude/rules/reference/environment-separation-runbook.md

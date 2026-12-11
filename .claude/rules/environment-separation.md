@@ -38,4 +38,4 @@ paths:
 - 승인 파일·토큰·운영 자격증명을 스스로 만들거나 우회하지 않는다.
 - 적용 성공만 확인하지 말고, 서비스 읽기 경로와 핵심 쿼리가 정상인지까지 검증한다.
 
-자세한 도입 절차와 장애 대응은 [환경 분리 실행서](./reference/environment-separation-runbook.md)에 있다.
+자세한 도입 절차와 장애 대응은 [환경 분리 실행서](../../docs/environment-separation-runbook.md)에 있다.
