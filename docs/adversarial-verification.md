@@ -5,7 +5,7 @@
 | 항목 | 내용 |
 |---|---|
 | 상태 | 2026-11-29 건우님 승인(구현 항목 1~13). 14 타사 모델 도입은 보류 |
-| 정본 규칙 | [`.claude/rules/adversarial-gates.md`](../.claude/rules/adversarial-gates.md) (관문 3개, G1~G6) |
+| 정본 규칙 | 원장 [`.claude/rules/ledger.md`](../.claude/rules/ledger.md) 부록 C 검토 단계 줄 (검토 단계 3곳) |
 | 공격자 | [`red-team`](../.claude/agents/red-team.md) · 심판 [`plan-arbiter`](../.claude/agents/plan-arbiter.md) · 수동 [`/red-team`](../.claude/commands/red-team.md) |
 | 실행 대본 | [`scripts/Run-RedTeam.ps1`](../scripts/Run-RedTeam.ps1) · 프롬프트 `scripts/redteam/` · 시험 `scripts/redteam/Test-RunRedTeam.ps1` |
 | 사전 부검 틀 | [`planning/templates/premortem.md`](../planning/templates/premortem.md) |
