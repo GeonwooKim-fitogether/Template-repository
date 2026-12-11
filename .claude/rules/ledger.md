@@ -332,7 +332,7 @@ AI는 AI 이전 사람의 산물로 배워 사람 속도·사람 문체를 흉�
 | 사례 카드 · 교훈 · 개정 · 결정 로그 | 원장 9~11장 · 부록 E | - |
 | 지난 결정(폐기 목록 칸·훅·푸는 법·한계·시험) | past-decisions.md | `.claude/retired.json` · `.claude/hooks/retired-guard*.py` · `archive/**` |
 | DB 쓰기(통로 표·읽기 전용 서버·push 뒤 적용·dev-db.json·훅 등재·지문 잠금) | db-write-permission.md (+ 원장 7장 · 부록 A · C) | `supabase/**` · `**/*.sql` · `selfhost/**` · `prisma/**` · `.mcp.json` · `.claude/dev-db.json` · `.claude/hooks/sql-write-guard*.py` · `.claude/hooks/dev-verify-reminder*.py` · `.github/workflows/db-*.yml` |
-| 환경 분리(네 환경·운영 변경 준비물·복사 금지 + 실행서 합침) | environment-separation.md (+ 원장 7장 · 부록 C) | `.env*` · `**/environment-map.md` · `docker-compose*.yml` · `templates/webapp-environment/**` · `supabase/**` · `**/*.sql` |
+| 환경 분리(네 환경·운영 변경 준비물·복사 금지) | environment-separation.md (+ 원장 7장 · 부록 C) | `.env*` · `**/environment-map.md` · `docker-compose*.yml` · `templates/webapp-environment/**` · `supabase/**` · `**/*.sql` |
 | 마이그레이션 파일명 | migration-naming.md | `**/migrations/**` |
 | 화면 값(서체·색·배지·앱별 정본·색 검사) | fitogether-ui-standard.md (+ 부록 A 화면 줄) | `**/*.{tsx,jsx,css,scss}` · `**/statusTone.ts` · `**/design-tokens.md` · `**/globals.css` · `**/status-badge.tsx` |
 - 「세부로 Template에 남김」 41줄 = 위 기술 파일 5개 줄이 받음 (past 7 · db 9 · env 4 + 실행서 8 · migration 4 · ui 9 · 근거 판정표 3장)
