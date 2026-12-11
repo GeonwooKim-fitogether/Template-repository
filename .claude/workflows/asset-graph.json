@@ -48,14 +48,6 @@
       ]
     },
     {
-      "name": "environment-separation",
-      "reason": "환경 분리 규칙과 상세 실행서가 함께 움직여야 규범과 실제 도입 절차가 갈라지지 않는다",
-      "members": [
-        ".claude/rules/environment-separation.md",
-        ".claude/rules/reference/environment-separation-runbook.md"
-      ]
-    },
-    {
       "name": "terms-guard",
       "reason": "규칙만 내려가고 훅이 없으면 정한 말 밖의 말이 막히지 않는 글만 남는다",
       "members": [
@@ -86,6 +78,12 @@
     }
   ],
   "references": [
+    {
+      "from": ".claude/rules/environment-separation.md",
+      "to": "docs/environment-separation-runbook.md",
+      "optional": true,
+      "$comment": "실행서는 원장 v1.5 에서 rules 밖 docs/ 로 옮겼다(원장 11장). docs/ 는 동기화되지 않아 하위 저장소에서는 없는 것이 정상 — 경고로만 본다"
+    },
     {
       "from": ".claude/commands/orchestrate.md",
       "to": ".claude/workflows/kimlead-verified.js",

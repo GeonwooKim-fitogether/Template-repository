@@ -15,13 +15,24 @@ name: FITogether 스킬·규칙·에이전트·커맨드·워크플로 동기화
 #   (예: Supabase 의 execute_sql — 매번 권한 창을 띄우지 않고 바로 실행하게 하는 규칙).
 #   이 파일만은 통째로 덮어쓰지 않고 permissions.allow 칸만 합집합으로 합친다. 이유는 아래 주석 참고.
 #
+# - .claude/terms.json : 원장 금지어 용어표. 금지어 훅(terms-guard.py)이 읽는다. 훅만 오고 용어표가
+#   없으면 훅이 아무것도 막지 않으므로 함께 내려간다.
+# - .claude/sync-removed.txt : Template 저장소에서 지운 공용 파일 목록. 이 파일 자체는 내려가지 않고,
+#   봇이 읽어 하위 저장소의 같은 파일을 정리하는 데만 쓴다(아래 「지운 파일 정리」).
+#
 # 이 파일은 Template 저장소에 들어있어서 "Use this template"로 만든 모든 repo가
 # 함께 물려받는다. 각 repo는 자기 스케줄로 이 봇을 돌려 최신 상태를 유지한다.
+#
+# 불러 쓰는 방식(workflow_call): 하위 저장소는 이 파일을 복사하지 않고, 10줄 안팎의 호출 파일
+# (견본: Template 저장소의 templates/workflows/sync-skills-caller.yml)로 이 파일을 불러 쓸 수 있다.
+# 그러면 봇 개선이 Template 저장소 main 병합만으로 모든 하위 저장소에 반영된다.
+# 불러 쓸 때도 체크아웃·토큰·PR 은 모두 부른 저장소의 것이고, 예약(cron)은 호출 파일 쪽에 있다.
 
 on:
   schedule:
     - cron: "0 0 * * 1"   # 매주 월요일 00:00 UTC
   workflow_dispatch: {}     # 수동 실행도 허용
+  workflow_call: {}         # 하위 저장소의 호출 파일이 불러 쓰는 입구
 
 permissions:
   contents: write
@@ -48,7 +59,11 @@ jobs:
           # 드러났다. 그래서 봇이 돌 때마다 자기 자신을 Template 저장소 버전과 대조한다.
           #
           # 아무것도 막지 않는다 — 경고만 남긴다. Template 저장소 자신에서는 두 파일이 같으므로 조용하다.
+          # 이 저장소의 sync-skills.yml 이 이 파일을 불러 쓰는 호출 파일이면(workflow_call) 내용이 다른 것이
+          # 설계라 대조하지 않는다 — 그때 도는 것은 늘 Template 저장소 main 의 이 파일이다.
           if [ -f .skills-src/.github/workflows/sync-skills.yml ] \
+             && [ -f .github/workflows/sync-skills.yml ] \
+             && ! grep -qiE 'uses:[[:space:]]*geonwookim-fitogether/template-repository/\.github/workflows/sync-skills\.yml@' .github/workflows/sync-skills.yml 2>/dev/null \
              && ! cmp -s .skills-src/.github/workflows/sync-skills.yml .github/workflows/sync-skills.yml; then
             echo "::warning title=동기화 봇이 Template 저장소 버전과 다릅니다::.github/workflows/sync-skills.yml 이 Template 저장소(Template-repository)의 최신 버전과 다릅니다. 이 파일은 동기화 대상이 아니라 저장소마다 사람이 한 번 옮겨야 합니다 — Template 저장소의 파일로 교체하는 PR 을 여세요."
           fi
@@ -86,7 +101,8 @@ jobs:
           find .skills-src/.claude/skills -maxdepth 1 -type f -exec cp -a {} .claude/skills/ \;
 
           # 아래 넷은 폴더가 아니라 파일 단위라 어느 파일이 Template 저장소 것인지 구분할 수 없다.
-          # 그래서 지금처럼 덮어쓰기만 한다(Template 저장소에서 지운 파일은 이 repo에 남는다).
+          # 그래서 여기서는 덮어쓰기만 하고, Template 저장소에서 지운 파일은 아래 「지운 파일 정리」가
+          # 삭제 목록(.claude/sync-removed.txt)에 적힌 것만 따로 지운다.
           if [ -d .skills-src/.claude/rules ]; then
             cp -a .skills-src/.claude/rules/. .claude/rules/
           fi
@@ -172,6 +188,51 @@ jobs:
             mv .claude/settings.json.tmp .claude/settings.json
           fi
 
+          # 용어표(.claude/terms.json)는 금지어 훅의 짝이다. 훅(terms-guard.py)은 위에서 내려가는데
+          # 용어표가 없으면 판정 없이 통과하므로(훅 63~70행), 하위 저장소에서는 아무것도 막지 않았다.
+          # Template 저장소가 소유하는 파일이라 통째로 덮어쓴다.
+          if [ -f .skills-src/.claude/terms.json ]; then
+            cp -a .skills-src/.claude/terms.json .claude/terms.json
+          fi
+
+          # 지운 파일 정리 — Template 저장소에서 지운 공용 파일을 하위 저장소에서도 지운다.
+          #
+          # 위 덮어쓰기는 Template 저장소에서 지운 파일을 남긴다. 그래서 v1.2 에서 원장으로 흡수하고 지운
+          # 옛 규칙 14개가 하위 저장소에 남아, 그 저장소의 세션이 원장과 옛 규칙을 함께 읽었다.
+          # 폴더째 맞추면 하위 저장소가 직접 둔 규칙까지 조용히 사라지므로, Template 저장소가 소유했던
+          # 파일만 목록(.claude/sync-removed.txt)으로 집어 지운다.
+          #
+          # 지우는 조건: 목록에 있고 · 하위 저장소에 있고 · Template 저장소에는 지금 없고 · 내용 지문이
+          # Template 마지막 버전과 같을 때(줄바꿈 CR 을 지운 SHA-256). 지문이 다르면 하위 저장소에서 고친
+          # 흔적이라 지우지 않고 PR 본문과 경고에 적는다. 목록에 없는 파일은 보지도 않는다.
+          # 경로는 .claude/ 아래만 받고 .. 이 든 경로는 무시한다(목록이 잘못돼도 다른 곳을 지우지 않게).
+          #
+          # Template 저장소 자신에서는 건너뛴다 — 지운 파일이 이미 없고, 있다면 그것은 다시 만든 것이다.
+          : > "$RUNNER_TEMP/sync-removed-kept.txt"
+          if [ "${GITHUB_REPOSITORY,,}" = "geonwookim-fitogether/template-repository" ]; then
+            echo "Template 저장소 자신 — 지운 파일 정리 건너뜀"
+          elif [ -f .skills-src/.claude/sync-removed.txt ]; then
+            while read -r want path rest || [ -n "$want" ]; do
+              case "$want" in ''|'#'*) continue;; esac
+              if [ -n "$rest" ] || ! [[ "$want" =~ ^[0-9a-f]{64}$ ]]; then
+                echo "::warning title=삭제 목록 형식 오류::.claude/sync-removed.txt 의 줄을 건너뜀: $want $path $rest"
+                continue
+              fi
+              case "$path" in .claude/*) ;; *) continue;; esac
+              case "$path" in *..*) continue;; esac
+              [ -f "$path" ] || continue
+              [ -e ".skills-src/$path" ] && continue
+              have=$(tr -d '\r' < "$path" | sha256sum | cut -d' ' -f1)
+              if [ "$have" = "$want" ]; then
+                git rm -q -- "$path"
+                echo "지움: $path"
+              else
+                echo "$path" >> "$RUNNER_TEMP/sync-removed-kept.txt"
+                echo "::warning title=손댄 흔적 있어 남김::$path 는 Template 저장소에서 지운 파일이지만 내용이 Template 마지막 버전과 달라 지우지 않았습니다."
+              fi
+            done < <(tr -d '\r' < .skills-src/.claude/sync-removed.txt)   # 목록이 CRLF 여도 경로 끝에 CR 이 붙지 않게
+          fi
+
           rm -rf .skills-src
 
       # ✚2026-09-22 · **main 에 직접 push 하지 않고 PR 을 연다.**
@@ -195,9 +256,10 @@ jobs:
           SYNC_BRANCH: chore/sync-warehouse
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          PATHS=".claude/skills .claude/rules .claude/agents .claude/commands .claude/workflows .claude/hooks .claude/settings.json"
+          PATHS=".claude/skills .claude/rules .claude/agents .claude/commands .claude/workflows .claude/hooks .claude/settings.json .claude/terms.json"
 
-          if [ -z "$(git status --porcelain $PATHS)" ]; then
+          # 지운 파일 정리 단계의 git rm 은 이미 스테이징돼 있다. PATHS 밖 경로일 수도 있어 따로 본다.
+          if [ -z "$(git status --porcelain $PATHS)" ] && git diff --cached --quiet; then
             echo "이미 최신 — 올릴 것 없음"
             exit 0
           fi
@@ -213,15 +275,10 @@ jobs:
           git commit -m "chore: Template 저장소(Template-repository) 자산 동기화"
           git push --force origin "$SYNC_BRANCH"
 
-          OPEN_PR=$(gh pr list --head "$SYNC_BRANCH" --state open --json number --jq '.[0].number' 2>/dev/null || true)
-          if [ -n "$OPEN_PR" ]; then
-            echo "이미 열려 있는 동기화 PR #$OPEN_PR 을 갱신했다."
-            exit 0
-          fi
-
           # PR 본문은 heredoc 이 아니라 파일로 만든다. YAML 블록 스칼라(run: |) 안에서는
           # 모든 줄이 들여쓰기를 유지해야 하는데, heredoc 본문을 열 0 에 두면 블록이 거기서
           # 끝나 버리고 들여쓰면 그 공백이 본문에 그대로 들어간다.
+          KEPT="$RUNNER_TEMP/sync-removed-kept.txt"
           {
             echo "Template 저장소(Template-repository)의 공용 자산이 이 저장소보다 새로워서 동기화 봇이 연 PR 입니다."
             echo "무엇이 내려오는지는 아래 변경 파일 목록이 전부입니다."
@@ -234,7 +291,25 @@ jobs:
             echo "## 이 PR 을 손으로 고치지 마세요"
             echo
             echo "브랜치 chore/sync-warehouse 는 봇이 매주 **처음부터 다시 만듭니다.** 여기에 커밋을 더하면 다음 실행에서 사라집니다. 내용을 바꾸려면 Template 저장소에서 고치세요."
+            if [ -s "$KEPT" ]; then
+              echo
+              echo "## Template 저장소에서 지웠지만 이 저장소에 남긴 파일"
+              echo
+              echo "내용이 Template 저장소 마지막 버전과 달라(이 저장소에서 고친 흔적) 봇이 지우지 않았습니다. 필요 없으면 사람이 지우고, 고친 내용이 공용으로 필요하면 Template 저장소에 올립니다."
+              echo
+              while read -r p; do echo "- 손댄 흔적 있어 남김: \`$p\`"; done < "$KEPT"
+            fi
           } > "$RUNNER_TEMP/sync-pr-body.md"
+
+          OPEN_PR=$(gh pr list --head "$SYNC_BRANCH" --state open --json number --jq '.[0].number' 2>/dev/null || true)
+          if [ -n "$OPEN_PR" ]; then
+            # 남긴 파일이 있으면 열린 PR 본문에도 보이게 본문을 다시 쓴다(없으면 예전처럼 본문을 건드리지 않음).
+            if [ -s "$KEPT" ]; then
+              gh pr edit "$OPEN_PR" --body-file "$RUNNER_TEMP/sync-pr-body.md"
+            fi
+            echo "이미 열려 있는 동기화 PR #$OPEN_PR 을 갱신했다."
+            exit 0
+          fi
 
           # **초안(draft)으로 여는 것이 핵심이다 — 지우지 말 것.**
           #
