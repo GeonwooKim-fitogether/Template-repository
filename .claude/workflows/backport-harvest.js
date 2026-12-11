@@ -1,6 +1,6 @@
 export const meta = {
   name: 'backport-harvest',
-  description: '교훈 백포트 수확 — 하위 저장소들의 docs/lessons.md를 읽어 항목을 모으고, 4분류(승인 후보/보류/폐기/추가검토) 초안을 만든다. 창고 반영은 이 워크플로가 하지 않는다 — 초안을 사람 승인 게이트에 올리는 것까지가 역할이다.',
+  description: '교훈 백포트 수확 — 하위 저장소들의 docs/lessons.md를 읽어 항목을 모으고, 4분류(승인 후보/보류/폐기/추가검토) 초안을 만든다. Template 저장소 반영은 이 워크플로가 하지 않는다 — 초안을 사람 승인 게이트에 올리는 것까지가 역할이다.',
   whenToUse: 'Template 저장소 세션에서 주기적으로(또는 하위 저장소들에 lessons가 쌓였다고 판단될 때) 돌린다. args.repos로 읽을 저장소 루트 경로 배열을 넘긴다. 규약은 .claude/rules/ledger.md 부록 E(교훈 · 수확 줄)가 정본이다.',
   phases: [
     { title: '수집', detail: '저장소별로 docs/lessons.md 항목을 구조화해 걷는다' },
@@ -72,4 +72,4 @@ const draft = await agent(
 
 return { collectedCount: all.length, draft }
 // 다음 단계(워크플로 밖, 사람 개입): 초안을 결정 카드/아티팩트로 게시하고,
-// 승인된 항목만 창고에 항목별 커밋으로 반영한다. 자동 반영 금지.
+// 승인된 항목만 Template 저장소에 항목별 커밋으로 반영한다. 자동 반영 금지.

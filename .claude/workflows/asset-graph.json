@@ -1,5 +1,5 @@
 {
-  "$comment": "자산 그래프 — 창고 자산들 사이의 '함께 움직여야 하는' 관계(bundles)와 '가리키는' 관계(references)를 기계가 읽게 선언한 정본. 검사는 asset-graph-check.mjs 가 한다. 프로즈에만 있던 의존(예: db-write 규칙은 훅·설정과 셋이 한 몸)을 여기로 옮겨, 반쪽만 배포되거나 참조가 죽는 것을 기계가 잡는다.",
+  "$comment": "자산 그래프 — Template 저장소 자산들 사이의 '함께 움직여야 하는' 관계(bundles)와 '가리키는' 관계(references)를 기계가 읽게 선언한 정본. 검사는 asset-graph-check.mjs 가 한다. 프로즈에만 있던 의존(예: db-write 규칙은 훅·설정과 셋이 한 몸)을 여기로 옮겨, 반쪽만 배포되거나 참조가 죽는 것을 기계가 잡는다.",
   "bundles": [
     {
       "name": "db-write-guard",
@@ -76,7 +76,7 @@
     },
     {
       "name": "adversarial-gates",
-      "reason": "관문 규칙과 공격자·심판·수동 호출은 한 몸 — 규칙만 있으면 공격할 담당이 없고, 담당만 있으면 통과 기준이 없다",
+      "reason": "검토 단계 규칙과 공격자·심판·수동 호출은 한 몸 — 규칙만 있으면 공격할 담당이 없고, 담당만 있으면 통과 기준이 없다",
       "members": [
         ".claude/rules/ledger.md",
         ".claude/agents/red-team.md",

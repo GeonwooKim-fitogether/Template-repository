@@ -1,15 +1,15 @@
 ---
-description: 적대 검증 수동 호출 — PR 번호나 기획 문서 경로를 받아 CC-레드팀(별도 세션·opus·블라인드)으로 ① 기획 관문 또는 ② 개발 결과 관문 공격을 돌리고 공격 카드를 보여준다. 편집·병합·라벨·리뷰는 하지 않는다.
+description: 적대 검증 수동 호출 — PR 번호나 기획 문서 경로를 받아 CC-레드팀(별도 세션·opus·블라인드)으로 ① 기획 검토 단계 또는 ② 개발 결과 검토 단계 공격을 돌리고 공격 카드를 보여준다. 편집·병합·라벨·리뷰는 하지 않는다.
 argument-hint: <PR 번호 | planning 문서 경로> [plan|dev]
 ---
 
 # /red-team — 적대 검증 수동 호출
 
-> 한 줄 요지: 자동 루프 연결 전이나 다시 확인할 때 **사람이 직접 관문 공격을 한 번 돌린다.** 정본은 원장 [`ledger.md`](../rules/ledger.md) 부록 C 검토 단계 줄이다.
+> 한 줄 요지: 자동 루프 연결 전이나 다시 확인할 때 **사람이 직접 검토 단계 공격을 한 번 돌린다.** 정본은 원장 [`ledger.md`](../rules/ledger.md) 부록 C 검토 단계 줄이다.
 
 ## 1. 인자 판정
 
-| 인자 | 관문 | 실행 |
+| 인자 | 검토 단계 | 실행 |
 |---|---|---|
 | PR 번호 + `plan`, 또는 변경 파일이 모두 `planning/` | ① 기획 | `pwsh -File scripts/Run-RedTeam.ps1 -Gate Plan -Pr <번호>` |
 | PR 번호 + `dev`, 또는 그 밖의 PR | ② 개발 결과 | `pwsh -File scripts/Run-RedTeam.ps1 -Gate Dev -Pr <번호>` |
