@@ -15,6 +15,7 @@
 //   2. 참조(reference) — from 파일이 있으면 to 파일도 있어야 한다.
 //      optional=true 인 참조(동기화되지 않는 docs/ 등)는 경고로만 본다.
 //   3. (--readme 를 준 Template 저장소 전용) .claude/rules/*.md 가 README 표에 전부 있는가.
+//      하위 저장소에서는 --readme 를 줘도 건너뛴다(.claude/sync-removed.txt 가 있는 저장소만 Template 저장소로 본다).
 //   4. 이 저장소의 .github/workflows/*.yml 이 파싱되는가.
 //
 // 실행:
@@ -75,7 +76,17 @@ for (const r of graph.references || []) {
 }
 
 // 3. (Template 저장소 전용) 규칙 파일 전부가 README 에 언급되는가
-if (README) {
+//
+// 왜 Template 저장소에서만 보나. README 의 공용 규칙 표는 Template 저장소가 소유한 문서다. 하위 저장소의 README 는
+// 그 저장소 것이라, 동기화 봇이 규칙 파일(예: ledger.md)을 내려보내도 표에 줄이 생기지 않는다. 하위 저장소의 옛 검사
+// 워크플로가 이 검사기를 `--readme README.md` 로 부르면 규칙이 새로 내려올 때마다 이 검사가 실패했다(WFSGI, 2026-12-12).
+// Template 저장소는 동기화 삭제 목록(.claude/sync-removed.txt)을 소유하고 그 파일은 하위로 내려가지 않으므로,
+// 그 파일이 있는 저장소만 Template 저장소로 본다.
+const IS_TEMPLATE = existsSync(join(ROOT, ".claude/sync-removed.txt"));
+if (README && !IS_TEMPLATE) {
+  console.log("안내: 이 저장소는 Template 저장소가 아니라 README 규칙 표 대조(검사 3)를 건너뜁니다.");
+}
+if (README && IS_TEMPLATE) {
   const readme = readFileSync(join(ROOT, README), "utf8");
   const rulesDir = join(ROOT, ".claude/rules");
   if (existsSync(rulesDir)) {
