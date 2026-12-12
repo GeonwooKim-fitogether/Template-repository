@@ -209,6 +209,7 @@ jobs:
           #
           # Template 저장소 자신에서는 건너뛴다 — 지운 파일이 이미 없고, 있다면 그것은 다시 만든 것이다.
           : > "$RUNNER_TEMP/sync-removed-kept.txt"
+          : > "$RUNNER_TEMP/sync-removed-held.txt"
           if [ "${GITHUB_REPOSITORY,,}" = "geonwookim-fitogether/template-repository" ]; then
             echo "Template 저장소 자신 — 지운 파일 정리 건너뜀"
           elif [ -f .skills-src/.claude/sync-removed.txt ]; then
@@ -222,6 +223,16 @@ jobs:
               case "$path" in *..*) continue;; esac
               [ -f "$path" ] || continue
               [ -e ".skills-src/$path" ] && continue
+              # 이 저장소의 검사 워크플로가 그 경로를 아직 필수 파일로 찾으면 지우지 않는다.
+              # 검사 워크플로(.github/workflows/)는 동기화 봇의 토큰으로는 고칠 수 없어서(GitHub 이 봇 토큰의 워크플로 파일
+              # 수정을 막는다) 하위 저장소에는 옛 검사가 남는다. 그 옛 검사가 찾는 파일을 지우면 병합하자마자 검사가 빨개진다
+              # (renewal-board, 2026-12-12: 환경 표준 검사가 환경 분리 실행서를 필수로 찾음). 검사 워크플로를 새 것으로 바꾼 뒤의
+              # 다음 실행에서는 아무도 찾지 않으므로 그때 지워진다.
+              if grep -rqF -- "$path" .github/workflows 2>/dev/null; then
+                echo "$path" >> "$RUNNER_TEMP/sync-removed-held.txt"
+                echo "::warning title=검사 워크플로가 아직 찾는 파일이라 남김::$path 는 Template 저장소에서 지운 파일이지만 이 저장소의 검사 워크플로가 아직 필수로 찾아 지우지 않았습니다. 검사 워크플로를 Template 저장소 버전으로 바꾸는 PR 을 병합하면 다음 실행에서 지워집니다."
+                continue
+              fi
               have=$(tr -d '\r' < "$path" | sha256sum | cut -d' ' -f1)
               if [ "$have" = "$want" ]; then
                 git rm -q -- "$path"
@@ -279,6 +290,7 @@ jobs:
           # 모든 줄이 들여쓰기를 유지해야 하는데, heredoc 본문을 열 0 에 두면 블록이 거기서
           # 끝나 버리고 들여쓰면 그 공백이 본문에 그대로 들어간다.
           KEPT="$RUNNER_TEMP/sync-removed-kept.txt"
+          HELD="$RUNNER_TEMP/sync-removed-held.txt"
           {
             echo "Template 저장소(Template-repository)의 공용 자산이 이 저장소보다 새로워서 동기화 봇이 연 PR 입니다."
             echo "무엇이 내려오는지는 아래 변경 파일 목록이 전부입니다."
@@ -298,6 +310,14 @@ jobs:
               echo "내용이 Template 저장소 마지막 버전과 달라(이 저장소에서 고친 흔적) 봇이 지우지 않았습니다. 필요 없으면 사람이 지우고, 고친 내용이 공용으로 필요하면 Template 저장소에 올립니다."
               echo
               while read -r p; do echo "- 손댄 흔적 있어 남김: \`$p\`"; done < "$KEPT"
+            fi
+            if [ -s "$HELD" ]; then
+              echo
+              echo "## Template 저장소에서 지웠지만 검사 워크플로가 아직 찾아서 남긴 파일"
+              echo
+              echo "이 저장소의 검사 워크플로(.github/workflows/)가 아래 파일을 필수로 찾습니다. 지우면 병합 즉시 그 검사가 실패해서 남겼습니다. 동기화 봇은 검사 워크플로를 고칠 수 없으니, 그 워크플로를 Template 저장소 버전으로 바꾸는 PR 을 병합하면 다음 실행에서 지워집니다."
+              echo
+              while read -r p; do echo "- 검사가 아직 찾아 남김: \`$p\`"; done < "$HELD"
             fi
           } > "$RUNNER_TEMP/sync-pr-body.md"
 
