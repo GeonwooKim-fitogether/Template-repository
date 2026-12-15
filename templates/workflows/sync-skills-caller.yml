@@ -1,12 +1,17 @@
 # 동기화 봇 — 호출 파일. 이 파일을 하위 저장소의 `.github/workflows/sync-skills.yml` 로 복사한다(옛 봇 파일 자리).
 # 본체는 Template 저장소의 `.github/workflows/sync-skills.yml` 이고, 이 파일은 불러 쓰기만 한다.
 # 주의: Template 저장소의 workflow_call 입구가 main 에 병합된 뒤에만 동작한다.
+# 원장이 main 에 들어가면 Template 저장소가 repository_dispatch(ledger-updated)를 보낸다.
+# 그 입구가 이 파일에 있어야 즉시 동기화가 돈다. .github/workflows/ 는 저장소마다 사람이 옮긴다.
+# concurrency 는 여기 두지 않는다. 본체가 잡 수준에서 저장소마다 한 실행만 세운다.
 name: FITogether 스킬·규칙·에이전트·커맨드·워크플로 동기화
 
 on:
   schedule:
     - cron: "0 0 * * 1"   # 매주 월요일 00:00 UTC (옛 봇과 같음)
   workflow_dispatch: {}
+  repository_dispatch:
+    types: [ledger-updated]
 
 permissions:
   contents: write
