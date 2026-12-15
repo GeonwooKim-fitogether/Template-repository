@@ -27,12 +27,26 @@ name: FITogether 스킬·규칙·에이전트·커맨드·워크플로 동기화
 # (견본: Template 저장소의 templates/workflows/sync-skills-caller.yml)로 이 파일을 불러 쓸 수 있다.
 # 그러면 봇 개선이 Template 저장소 main 병합만으로 모든 하위 저장소에 반영된다.
 # 불러 쓸 때도 체크아웃·토큰·PR 은 모두 부른 저장소의 것이고, 예약(cron)은 호출 파일 쪽에 있다.
+#
+# 원장이 main 에 들어간 직후의 전파는 아래 ledger-dispatch 잡이 한다. 이 파일의 push 는
+# Template 저장소 안에서만 발동하고, 그때 체크아웃은 Template 자신이라 하위 저장소 PR 은
+# 열리지 않는다. 그래서 그 사건에서는 sync 를 건너뛰고, 개인 저장소의 호출 파일에
+# repository_dispatch(ledger-updated)만 보낸다. 호출 파일에 그 입구가 있어야 하고,
+# .github/workflows/ 는 저장소마다 사람이 옮긴다(원장 부록 C). fitogether-org 는 보내지 않는다(7장).
 
 on:
   schedule:
     - cron: "0 0 * * 1"   # 매주 월요일 00:00 UTC
-  workflow_dispatch: {}     # 수동 실행도 허용
-  workflow_call: {}         # 하위 저장소의 호출 파일이 불러 쓰는 입구
+  workflow_dispatch: {}     # 수동 실행. Template 저장소에서 누르면 자기 동기화는 하지 않고, 시크릿이 있으면 개인 저장소로 전파한다.
+  workflow_call:            # 하위 저장소의 호출 파일이 불러 쓰는 입구
+    secrets:
+      # 호출부는 넘기지 않는다. push·수동으로 Template 저장소가 직접 돌 때만 저장소 시크릿을 읽는다.
+      SYNC_DISPATCH_TOKEN:
+        required: false
+  push:
+    branches: [main]
+    paths:
+      - '.claude/rules/ledger.md'
 
 permissions:
   contents: write
@@ -40,6 +54,14 @@ permissions:
 
 jobs:
   sync:
+    # Template 저장소의 push·수동 실행은 자기 자신을 동기화할 뿐이라 건너뛴다.
+    # 월요일 예약, 그리고 하위 저장소에서 부른 실행(예약·수동·ledger-updated)은 그대로 돈다.
+    if: ${{ !(github.repository == 'GeonwooKim-fitogether/Template-repository' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) }}
+    # 잡 수준만 둔다. 워크플로 수준 그룹은 재사용으로 불릴 때 호출에 안 먹고,
+    # 호출부에 같은 그룹을 두면 교착으로 취소된다(pr-gate-check.yml).
+    concurrency:
+      group: sync-skills-${{ github.repository }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - name: 체크아웃
@@ -342,3 +364,60 @@ jobs:
           # 것**이라 검사가 정상적으로 돈다. 각 저장소의 CI 가 ready_for_review 를 듣고
           # 있어야 하므로, 듣지 않는 저장소는 그 한 줄을 더해야 한다.
           gh pr create --draft --base "$DEFAULT_BRANCH" --head "$SYNC_BRANCH" --title "chore: Template 저장소 자산 동기화 (스킬·규칙·에이전트·커맨드·훅)" --body-file "$RUNNER_TEMP/sync-pr-body.md"
+
+  # Template 저장소의 원장 push·수동 실행에서만 돈다.
+  # 하위 저장소가 workflow_call 로 부르면 github.repository 가 그 저장소라 이 잡은 건너뛴다.
+  # GITHUB_TOKEN 은 다른 저장소에 repository_dispatch 를 보낼 수 없다. 시크릿이 없으면 실패시키지 않고 끝낸다.
+  ledger-dispatch:
+    if: github.repository == 'GeonwooKim-fitogether/Template-repository' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: ledger-dispatch-${{ github.repository }}
+      cancel-in-progress: false
+    steps:
+      - name: 개인 저장소에 원장 갱신 알림
+        env:
+          DISPATCH_TOKEN: ${{ secrets.SYNC_DISPATCH_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "사건: ${EVENT_NAME}"
+          echo "횟수: 새 예약은 없다. 월요일 00:00 UTC 예약은 그대로 주 1회다. 이 잡은 원장 파일이 main 에 들어간 push 와 수동 실행만이다."
+          echo "같은 날 원장이 여러 번 바뀌면 그 횟수만큼 알림이 간다. 하위에서는 브랜치 chore/sync-warehouse 의 초안 PR 하나만 갱신한다."
+          echo "무료 한도에 가까우면 시크릿 SYNC_DISPATCH_TOKEN 을 지우면 이 잡은 보내지 않고 끝난다. 그때 보고한다."
+          echo "fitogether-org/Fitstack 은 자동 전파하지 않습니다. 원장 7장 — fitogether-org 예약 push 없음. 필요하면 그 저장소 Actions 에서 동기화 워크플로를 수동 실행하세요."
+          if [ -z "${DISPATCH_TOKEN}" ]; then
+            echo "::warning title=SYNC_DISPATCH_TOKEN 없음::저장소 시크릿 SYNC_DISPATCH_TOKEN 이 없습니다. 하위 저장소로 즉시 동기화를 보내지 않고 끝냅니다. 개인 저장소는 월요일 예약과 각 저장소의 수동 실행으로만 맞춰집니다. 시크릿을 만들면 다음 원장 push 또는 이 워크플로의 수동 실행부터 전파됩니다."
+            exit 0
+          fi
+
+          repos="GeonwooKim-fitogether/My-Rosary-App GeonwooKim-fitogether/atelier"
+          failed=0
+          for repo in $repos; do
+            case "$repo" in
+              GeonwooKim-fitogether/My-Rosary-App|GeonwooKim-fitogether/atelier) ;;
+              fitogether-org/*)
+                echo "건너뜀: $repo (fitogether-org 는 자동 전파하지 않음)"
+                continue
+                ;;
+              *)
+                echo "::warning title=전파 대상이 아님::$repo 는 허용 목록에 없어 건너뜁니다."
+                continue
+                ;;
+            esac
+            echo "전파: $repo event_type=ledger-updated"
+            if ! GH_TOKEN="$DISPATCH_TOKEN" gh api --method POST "/repos/${repo}/dispatches" \
+              -f event_type=ledger-updated \
+              -f "client_payload[sha]=${SHA}" \
+              -f "client_payload[event]=${EVENT_NAME}"; then
+              echo "::warning title=전파 실패::$repo 에 ledger-updated 를 보내지 못했습니다."
+              failed=1
+            fi
+          done
+          if [ "$failed" -ne 0 ]; then
+            exit 1
+          fi
+          echo "알림을 보냈습니다. 하위 저장소 .github/workflows/sync-skills.yml 이 repository_dispatch 유형 ledger-updated 를 듣기 전에는 워크플로가 돌지 않습니다. 그 파일은 저장소마다 사람이 옮깁니다(원장 부록 C)."
