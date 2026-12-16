@@ -94,6 +94,20 @@ FITogether 팀의 **Claude Code 공용 자산 원본 저장소 + 새 프로젝�
 
 > 커맨드도 스킬·규칙·에이전트와 똑같이 **이 repo의 `.claude/commands/` 에서만** 관리합니다. 동기화 봇(`.github/workflows/sync-skills.yml`)이 `.claude/commands/` 와 `.claude/workflows/` 도 함께 내려보내므로, 하위 프로젝트는 손댈 것이 없습니다.
 
+## 승인 지연 알림
+
+개발 브랜치 묶음이 끝났는데 승인이 늦으면, 기다리지 않고 먼저 알리는 도구입니다. 원장 v2.6 「승인 지연 시 먼저 알림」을 실행합니다. 파일은 [`.claude/workflows/approval_nudge.py`](.claude/workflows/approval_nudge.py) 이고, 동기화 봇이 다른 저장소로도 내려보냅니다.
+
+묶음은 한 단계가 끝났거나(`stage`) 시험이 한 번 깨끗이 통과했을 때(`test-pass`) 끝납니다. 시간으로 끊는 값은 받지 않습니다.
+
+```bash
+python3 .claude/workflows/approval_nudge.py batch-done --work 업무 --item 할일 --kind stage
+python3 .claude/workflows/approval_nudge.py due
+python3 .claude/workflows/approval_nudge.py approve --item 할일
+```
+
+대기 파일은 `--file` 또는 환경 변수 `APPROVAL_NUDGE_FILE` 로 지정합니다. 둘 다 없으면 현재 폴더의 `건우님-대기.md` 를 씁니다. 시각은 한국 시간입니다. 시험은 `python3 .claude/workflows/approval_nudge.test.py` 입니다.
+
 ---
 
 ## 🔄 스킬 추가 / 수정 / 삭제 (관리자용)
